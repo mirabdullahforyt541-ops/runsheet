@@ -1,0 +1,1357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F6F5F9">
+<title>Runsheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&family=Great+Vibes&family=Allura&family=Dancing+Script:wght@500&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F5F9; --surface:#FFFFFF; --ink:#241B35; --ink2:#6B617A; --line:#E3E0EA; --tint:rgba(36,27,53,.05);
+  --accent:#F3B02A; --accent-ink:#241B35; --ok:#0E7C73; --flag:#C8305F; --focus:#5B3FD0;
+  --disp:'Big Shoulders Display','Arial Narrow',Impact,sans-serif;
+  --body:'Instrument Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#150F1E;--surface:#211831;--ink:#EFEAF8;--ink2:#ABA0C2;--line:#3A2D50;--tint:rgba(239,234,248,.07);--ok:#4CCBBD;--flag:#FF7096;--focus:#BBA8FF;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#150F1E;--surface:#211831;--ink:#EFEAF8;--ink2:#ABA0C2;--line:#3A2D50;--tint:rgba(239,234,248,.07);--ok:#4CCBBD;--flag:#FF7096;--focus:#BBA8FF;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body);-webkit-text-size-adjust:100%;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+p{margin:0}
+h1,h2{margin:0;font-family:var(--disp);font-weight:800;letter-spacing:.005em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+a{color:inherit}
+
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+.bar{display:flex;align-items:center;gap:14px;padding-top:18px;padding-bottom:18px}
+.brand{font:800 26px/1 var(--disp);text-decoration:none;display:flex;gap:8px;align-items:center}
+.brand i{display:block;width:12px;height:12px;border-radius:3px;background:var(--accent)}
+.grow{flex:1}
+.muted{color:var(--ink2)}
+.small{font-size:14px}
+.link{border:0;background:none;padding:0;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.back{display:inline-block;margin:6px 0 14px;color:var(--ink2);font-size:14px}
+
+h1.title{font-size:clamp(40px,8vw,64px);line-height:.95}
+.sub{color:var(--ink2);font-size:18px;margin-top:8px;max-width:52ch}
+.narrow{max-width:520px;margin:28px auto 60px;padding:0 20px}
+.narrow h1{font-size:clamp(40px,10vw,60px);line-height:.95;margin-bottom:6px}
+
+.tabs{display:flex;gap:22px;margin:22px 0 26px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{border:0;background:none;padding:10px 0;font-weight:600;color:var(--ink2);border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs button[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+
+.btn{border:2px solid var(--ink);background:none;padding:9px 18px;border-radius:10px;font-weight:600}
+.btn:hover{background:var(--tint)}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn.primary:hover{opacity:.9}
+.btn.small{padding:5px 12px;font-size:14px;border-width:1.5px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.in{width:100%;padding:10px 12px;border:1.5px solid var(--line);background:var(--surface);border-radius:8px;min-width:0}
+.in:hover{border-color:var(--ink2)}
+.in.bad{border-color:var(--flag)}
+.fld{margin-bottom:14px}
+.fld label{display:block;font-weight:600;font-size:14.5px;margin-bottom:4px}
+.msg{font-size:13.5px;color:var(--flag);margin-top:4px;line-height:1.35}
+.msg:empty{display:none}
+.hint{font-size:13.5px;color:var(--ink2);margin-top:4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+.box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:22px}
+.box b{font-weight:600}
+.linkrow{display:flex;gap:10px;margin-top:10px}
+.linkrow .in{flex:1;color:var(--ink2)}
+
+.list{border-top:1px solid var(--line)}
+.item{border-bottom:1px solid var(--line)}
+.itemhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;width:100%;text-align:left;border:0;background:none;padding:14px 0;align-items:center}
+.itemhead:hover .nm{text-decoration:underline;text-underline-offset:4px}
+.nm{font:700 24px/1.05 var(--disp);letter-spacing:.005em}
+.sm{color:var(--ink2);font-size:14px}
+.flagtxt{color:var(--flag);font-weight:600;font-size:14px}
+.okt{color:var(--ok);font-weight:600;font-size:14px}
+.people{padding:0 0 16px}
+.mact{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.person{display:grid;grid-template-columns:1fr 1.3fr 1fr auto;gap:8px 10px;margin-bottom:10px;align-items:start}
+.empty{padding:26px 0;color:var(--ink2)}
+.search{max-width:320px}
+
+.count{display:flex;align-items:flex-end;gap:16px;margin-bottom:22px}
+.count .n{font:800 clamp(96px,22vw,168px)/.8 var(--disp);letter-spacing:-.02em}
+.count .t{padding-bottom:6px;font-size:18px;line-height:1.35;color:var(--ink2)}
+.hit{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.hit b{font-weight:600}
+.hit small{display:block;color:var(--ink2);font-size:14px}
+h2.sec{font-size:30px;margin:34px 0 10px;line-height:1}
+
+.scroll{overflow-x:auto}
+table.lb{border-collapse:collapse;width:100%;min-width:480px}
+.lb th{font-weight:500;color:var(--ink2);font-size:13.5px;text-align:left;padding:6px 8px}
+.lb td{padding:11px 8px;border-top:1px solid var(--line)}
+.lb .rk{font:800 26px/1 var(--disp);width:44px}
+.lb .tn{font:700 21px/1.1 var(--disp)}
+.lb .jc{text-align:center;color:var(--ink2)}
+.lb .av{text-align:right;font:800 24px/1 var(--disp)}
+.lb tr.in td:first-child{box-shadow:inset 4px 0 0 var(--accent)}
+.lb tr.cut td{padding:0;border-top:2px dashed var(--accent)}
+.stepper{display:inline-flex;align-items:center;border:2px solid var(--ink);border-radius:10px}
+.stepper button{border:0;background:none;width:36px;height:36px;font-size:20px;font-weight:700}
+.stepper output{min-width:34px;text-align:center;font:800 24px/1 var(--disp)}
+.note{padding:10px 14px;border-left:4px solid var(--accent);background:var(--tint);margin:14px 0}
+.note.flag{border-color:var(--flag)}
+.meter{height:5px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden;max-width:220px}
+.meter i{display:block;height:100%;background:var(--ink)}
+.jrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.win{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.win .num{font:800 88px/.8 var(--disp)}
+.win h2{font-size:clamp(30px,6vw,48px);line-height:1}
+.crow{display:grid;grid-template-columns:1fr 90px 2fr auto;gap:8px;margin-bottom:8px}
+
+.badge{width:min(100%,320px);margin:0 auto;border:2px solid var(--ink);border-radius:20px;background:var(--surface);overflow:hidden;padding-bottom:20px}
+.badge .band{background:var(--accent);color:var(--accent-ink);padding:10px 20px;font-weight:700;font-size:14px}
+.badge .who{font:800 58px/.9 var(--disp);padding:20px 20px 6px;overflow-wrap:anywhere}
+.badge .team{padding:0 20px;color:var(--ink2);line-height:1.35}
+.qr{width:180px;height:180px;margin:18px auto 8px;background:#fff;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.qr svg{display:block;width:100%;height:100%}
+.code{text-align:center;font:700 24px/1 var(--disp);letter-spacing:.08em}
+.here{text-align:center;color:var(--ok);font-weight:600;margin-top:8px}
+.ptabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+.ptabs button{border:1.5px solid var(--line);background:none;padding:4px 12px;border-radius:999px;font-size:14px;font-weight:600}
+.ptabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+.back2{position:fixed;inset:0;background:rgba(21,15,30,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.sheet{background:var(--bg);border:2px solid var(--ink);border-radius:16px;width:min(520px,100%);max-height:calc(100% - 8px);overflow:auto;padding:22px}
+.sheet:focus{outline:none}
+.sheet h2{font-size:34px;line-height:1;margin-bottom:8px}
+.sheet textarea{width:100%;min-height:140px;padding:10px;border:1.5px solid var(--line);background:var(--surface);border-radius:8px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace}
+.srow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.crit{padding:12px 0;border-top:1px solid var(--line)}
+.crit .lab{display:flex;justify-content:space-between;align-items:baseline}
+.crit b{font:700 24px/1 var(--disp)}
+.crit .v{font:800 32px/1 var(--disp)}
+.crit input[type=range]{width:100%;accent-color:var(--ink);height:28px}
+.tot{font:800 60px/.9 var(--disp);margin:8px 0}
+.tot small{font:500 15px var(--body);color:var(--ink2);margin-left:8px}
+#scan{position:fixed;inset:0;background:#0d0914;z-index:40;display:none;flex-direction:column;color:#fff}
+#scan.on{display:flex}
+#scan video{flex:1;min-height:0;width:100%;object-fit:cover}
+#scan .ov{padding:16px 20px calc(18px + env(safe-area-inset-bottom,0px));background:#0d0914}
+#scan .res{min-height:56px;font-size:18px;font-weight:600}
+#scan .res.ok{color:#6fe3d4}#scan .res.warn{color:#ffd166}#scan .res.err{color:#ff8fab}
+#scan .btn{border-color:#fff;color:#fff;margin-top:10px}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:10px;font-weight:600;max-width:calc(100% - 32px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.foot{margin:50px 0 30px;color:var(--ink2);font-size:13.5px}
+.pagepad{padding-bottom:50px}
+@media (max-width:640px){
+  .person{grid-template-columns:1fr;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+  .crow{grid-template-columns:1fr 80px}
+  .crow .hintin{grid-column:1 / -1}
+  .win{grid-template-columns:60px minmax(0,1fr)}
+  .win .num{font-size:60px}
+  .win .sc{grid-column:2}
+  .linkrow{flex-direction:column}
+  .back2{align-items:flex-end;padding:0}
+  .sheet{border-radius:16px 16px 0 0;width:100%;border-bottom:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="ov"></div>
+<div id="scan" role="dialog" aria-label="Scan a pass"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- Libraries, pinned to the versions the original single-file build bundled -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script>
+(function(){
+'use strict';
+
+/* ---------- connection ---------- */
+var SUPABASE_URL='https://pketegrmjmzbfokrgdgi.supabase.co';
+var SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBrZXRlZ3Jtam16YmZva3JnZGdpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE2NTczMzEsImV4cCI6MjEwNzIzMzMzMX0.2-fZX6p4Ki6h0EoPHN4nRK9BHvwtU1SJ_O8h2Q7tMt8';
+var HASH0=location.hash||'';
+var CONFIRMED=/access_token=/.test(HASH0);
+var URL_ERR=(HASH0.match(/error_description=([^&]+)/)||[])[1]||'';
+try{URL_ERR=decodeURIComponent(URL_ERR.replace(/\+/g,' '))}catch(e){}
+var sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+
+/* ---------- helpers ---------- */
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function $(id){return document.getElementById(id)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function plural(n,a,b){return n+' '+(n===1?a:(b||a+'s'))}
+function first(n){return String(n||'').replace(/^Dr\.\s+/,'').split(' ')[0]}
+function fmtTime(iso){try{return new Date(iso).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}catch(e){return ''}}
+function fmtDate(d){try{return new Date(d+'T00:00:00').toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'})}catch(e){return d}}
+function base(){return location.origin+location.pathname}
+var toastT;
+function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('on')},3600)}
+function copy(text,done){
+  function fb(){S.modal={type:'text',title:'Copy this',text:text,fresh:true};render()}
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast(done||'Copied')},fb);return}}catch(e){}
+  fb();
+}
+function errMsg(e){return (e&&e.message)?e.message:'Something went wrong. Please try again.'}
+
+/* ---------- validation (display only; the database enforces the real rules) ---------- */
+var TYPOS={'gmial.com':'gmail.com','gmai.com':'gmail.com','gamil.com':'gmail.com','gmail.co':'gmail.com','gmail.con':'gmail.com','hotmial.com':'hotmail.com','yaho.com':'yahoo.com','outlok.com':'outlook.com'};
+function emailIssue(e){
+  e=String(e||'').trim();
+  if(!e)return 'Email is missing';
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e))return 'Email is not valid';
+  var fix=TYPOS[e.split('@')[1].toLowerCase()];
+  return fix?'Did you mean @'+fix+'?':'';
+}
+function phoneIssue(p){var d=String(p||'').replace(/[^0-9]/g,'');return d.length<10||d.length>15?'Phone number looks wrong':''}
+function nameIssue(n){return String(n||'').trim().length<2?'Name is missing':''}
+
+/* ---------- state ---------- */
+var S={ready:false,user:null,uid:null,r:{name:'home',arg:''},authMode:'in',authMsg:'',
+  events:[],loading:false,ev:null,teams:[],people:[],judges:[],scores:[],tab:'people',open:{},q:'',cq:'',fcount:5,
+  chan:null,modal:null,critDraft:null,assign:[],cview:'missing',justRegistered:'',mail:'',remDraft:null,certDraft:null,res:undefined,
+  pub:null,form:null,passData:null,passIdx:0,jd:null,sheet:null};
+var app=$('app'),ov=$('ov');
+
+/* ---------- routing ---------- */
+function route(){if(/^#?(access_token|error|refresh_token)=?/.test(location.hash))return {name:'home',arg:''};var h=location.hash.replace(/^#\/?/,'');var p=h.split('/');return {name:p[0]||'home',arg:decodeURIComponent(p[1]||''),arg2:decodeURIComponent(p[2]||'')}}
+function go(h){if(location.hash===h)boot();else location.hash=h}
+window.addEventListener('hashchange',function(){boot()});
+
+async function boot(){
+  S.r=route();S.modal=null;S.sheet=null;unsub();stopScan();
+  var n=S.r.name;
+  try{
+    if(n==='apply')return await bootApply(S.r.arg);
+    if(n==='pass')return await bootPass(S.r.arg);
+    if(n==='judge')return await bootJudge(S.r.arg);
+    if(n==='results')return await bootResults(S.r.arg);
+    if(!S.user){render();return}
+    if(n==='event')return await bootEvent(S.r.arg);
+    return await bootHome();
+  }catch(e){toast(errMsg(e));render()}
+}
+
+async function bootHome(){
+  S.loading=true;render();
+  var r=await sb.from('events').select('id,name,slug,starts_on,created_at').order('created_at',{ascending:false});
+  S.events=r.data||[];S.loading=false;
+  if(r.error)toast(errMsg(r.error));
+  render();
+}
+
+async function loadAll(id){
+  var r=await Promise.all([
+    sb.from('events').select('*').eq('id',id).maybeSingle(),
+    sb.from('teams').select('id,name,university,token,is_finalist,created_at').eq('event_id',id).order('created_at'),
+    sb.from('participants').select('id,team_id,name,email,phone,pass_code,checked_in_at,created_at,pass_email_sent_at').eq('event_id',id).order('created_at'),
+    sb.from('judges').select('id,name,token,created_at').eq('event_id',id).order('created_at'),
+    sb.from('scores').select('judge_id,team_id,round,marks,recused').eq('event_id',id),
+    sb.from('judge_teams').select('judge_id,team_id').eq('event_id',id)
+  ]);
+  return r;
+}
+async function bootEvent(id){
+  S.loading=true;render();
+  var r=await loadAll(id);
+  S.loading=false;
+  if(!r[0].data){toast('That event was not found, or you do not have access.');go('#/');return}
+  S.ev=r[0].data;S.teams=r[1].data||[];S.people=r[2].data||[];S.judges=r[3].data||[];S.scores=r[4].data||[];S.assign=r[5].data||[];
+  S.critDraft=null;S.certDraft=null;S.remDraft=null;S.fcount=S.ev.finalist_count;
+  subscribe(id);render();
+  syncSiteUrl();
+}
+async function ensureSiteUrl(){
+  if(S.ev.site_url)return true;
+  if(!/^https?:/.test(location.protocol)){toast('Open Runsheet from your website address (not a file on your computer), or type your website address in Setup. Emails need it for the pass links.');return false}
+  var r=await sb.from('events').update({site_url:base()}).eq('id',S.ev.id);
+  if(r.error){toast('Could not save your website address: '+errMsg(r.error));return false}
+  S.ev.site_url=base();return true;
+}
+function syncSiteUrl(){
+  if(!/^https?:/.test(location.protocol)||!S.ev||S.ev.site_url===base())return;
+  sb.from('events').update({site_url:base()}).eq('id',S.ev.id).then(function(r){if(!r.error&&S.ev)S.ev.site_url=base()});
+}
+
+/* ---------- live updates ---------- */
+var tmr={};
+function later(key,fn){clearTimeout(tmr[key]);tmr[key]=setTimeout(fn,250)}
+function subscribe(id){
+  unsub();
+  function on(table,fn){return {event:'*',schema:'public',table:table,filter:'event_id=eq.'+id}}
+  S.chan=sb.channel('ev-'+id)
+    .on('postgres_changes',on('participants'),function(){later('p',async function(){var r=await sb.from('participants').select('id,team_id,name,email,phone,pass_code,checked_in_at,created_at,pass_email_sent_at').eq('event_id',id).order('created_at');if(r.data){S.people=r.data;safeRender()}})})
+    .on('postgres_changes',on('scores'),function(){later('s',async function(){var r=await sb.from('scores').select('judge_id,team_id,round,marks,recused').eq('event_id',id);if(r.data){S.scores=r.data;safeRender()}})})
+    .on('postgres_changes',on('teams'),function(){later('t',async function(){var r=await sb.from('teams').select('id,name,university,token,is_finalist,created_at').eq('event_id',id).order('created_at');if(r.data){S.teams=r.data;safeRender()}})})
+    .subscribe();
+}
+function unsub(){if(S.chan){try{sb.removeChannel(S.chan)}catch(e){}S.chan=null}}
+var dirty=false;
+function editing(){var a=document.activeElement;return !!(a&&a.dataset&&a.dataset.edit)}
+function safeRender(){if(S.modal||editing()){dirty=true;return}render()}
+document.addEventListener('focusout',function(){if(dirty){setTimeout(function(){if(!editing()&&!S.modal){dirty=false;render()}},50)}});
+
+/* ---------- derived ---------- */
+function teamPeople(tid){return S.people.filter(function(p){return p.team_id===tid})}
+function crit(){return (S.ev&&S.ev.criteria)||[]}
+function wscore(marks,criteria){
+  var tw=0,s=0;(criteria||crit()).forEach(function(c){tw+=+c.weight;s+=(+marks[c.key]||0)*c.weight});
+  return tw?s/tw*10:0;
+}
+function eligible(round){
+  if(round===1)return S.teams.filter(function(t){return S.people.some(function(p){return p.team_id===t.id&&p.checked_in_at})});
+  return S.teams.filter(function(t){return t.is_finalist});
+}
+function entry(round,jid,tid){return S.scores.filter(function(s){return s.round===round&&s.judge_id===jid&&s.team_id===tid})[0]}
+function ranking(round){
+  return eligible(round).map(function(t){
+    var v=[];S.judges.forEach(function(j){var e=entry(round,j.id,t.id);if(e&&!e.recused&&e.marks)v.push(wscore(e.marks))});
+    return {t:t,avg:v.length?v.reduce(function(a,b){return a+b},0)/v.length:null,n:v.length};
+  }).sort(function(a,b){return ((b.avg==null?-1:b.avg)-(a.avg==null?-1:a.avg))||a.t.name.localeCompare(b.t.name)});
+}
+function assignedIds(jid){return S.assign.filter(function(a){return a.judge_id===jid}).map(function(a){return a.team_id})}
+function judgeCovers(jid,tid,round){if(round===2)return true;var a=assignedIds(jid);return !a.length||a.indexOf(tid)>-1}
+function eligibleFor(round,jid){return eligible(round).filter(function(t){return judgeCovers(jid,t.id,round)})}
+function judgeProgress(round,jid){
+  var ts=eligibleFor(round,jid),done=0;
+  ts.forEach(function(t){var e=entry(round,jid,t.id);if(e&&(e.recused||e.marks))done++});
+  return {done:done,total:ts.length};
+}
+function missingScores(round){return S.judges.reduce(function(a,j){var p=judgeProgress(round,j.id);return a+p.total-p.done},0)}
+function teamIssueCount(t){
+  var n=0;teamPeople(t.id).forEach(function(p){if(nameIssue(p.name))n++;if(emailIssue(p.email))n++;if(phoneIssue(p.phone))n++});
+  return n;
+}
+function emailDupes(){
+  var c={};S.people.forEach(function(p){var e=(p.email||'').trim().toLowerCase();if(e)c[e]=(c[e]||0)+1});return c;
+}
+
+/* ---------- shell ---------- */
+function shell(inner,isOrg){
+  var u=S.user;
+  return '<header class="bar wrap"><a class="brand" href="#/"><i></i>Runsheet</a><span class="grow"></span>'+
+    (isOrg&&u?'<span class="muted small">'+esc(u.email)+'</span><button class="link small" data-a="signout">Sign out</button>':'')+'</header>'+inner;
+}
+function loadingView(){return '<div class="wrap"><p class="empty">Loading&hellip;</p></div>'}
+
+/* ---------- auth ---------- */
+function authView(){
+  var up=S.authMode==='up';
+  return shell('<main class="narrow"><h1>'+(up?'Create your account':'Sign in')+'</h1><p class="sub">'+(up?'Organizers and volunteers sign up here.':'For organizers and volunteers.')+'</p>'+
+    '<div style="height:22px"></div><div class="fld"><label for="au-email">Email</label><input class="in" id="au-email" type="email" autocomplete="email" data-enter="auth"></div>'+
+    '<div class="fld"><label for="au-pass">Password</label><input class="in" id="au-pass" type="password" autocomplete="'+(up?'new-password':'current-password')+'" data-enter="auth"><div class="hint">'+(up?'At least 6 characters.':'')+'</div></div>'+
+    '<p class="msg" id="au-msg">'+esc(S.authMsg)+'</p><div class="row" style="margin-top:6px"><button class="btn primary" data-a="auth">'+(up?'Create account':'Sign in')+'</button>'+
+    '<button class="link" data-a="authmode">'+(up?'I already have an account':'Create an account')+'</button></div>'+
+    '<p class="hint" style="margin-top:22px">Taking part in an event? Use the registration link the organizers sent you instead.</p></main>',false);
+}
+async function doAuth(){
+  var email=($('au-email')||{}).value||'',pass=($('au-pass')||{}).value||'';
+  email=email.trim();
+  if(!email||pass.length<6){S.authMsg='Enter your email and a password of at least 6 characters.';render();return}
+  var r;
+  if(S.authMode==='in')r=await sb.auth.signInWithPassword({email:email,password:pass});
+  else r=await sb.auth.signUp({email:email,password:pass,options:(/^https?:/.test(location.protocol)?{emailRedirectTo:base()}:{})});
+  if(r.error){S.authMsg=r.error.message;render();return}
+  if(S.authMode==='up'&&!r.data.session){S.authMode='in';S.authMsg='Account created. Check your email to confirm it, then sign in.';render();return}
+  S.authMsg='';
+}
+
+/* ---------- organizer: home ---------- */
+function homeView(){
+  var rows=S.events.map(function(e){
+    return '<a class="itemhead" href="#/event/'+e.id+'" style="text-decoration:none;color:inherit"><span><span class="nm">'+esc(e.name)+'</span><br><span class="sm">'+(e.starts_on?fmtDate(e.starts_on):'No date yet')+'</span></span><span class="link">Open</span></a>';
+  });
+  return shell('<main class="wrap pagepad"><div style="height:18px"></div><h1 class="title">Your events</h1>'+
+    '<div class="row" style="margin:20px 0 22px"><button class="btn primary" data-a="newevent">New event</button><button class="btn" data-a="joinevent">Join with a code</button></div>'+
+    (S.loading?'<p class="empty">Loading&hellip;</p>':(rows.length?'<div class="list">'+rows.map(function(r){return '<div class="item">'+r+'</div>'}).join('')+'</div>':'<p class="empty">No events yet. Create one to get a registration link you can send to participants.</p>'))+'</main>',true);
+}
+
+/* ---------- organizer: event workspace ---------- */
+function eventView(){
+  if(S.loading||!S.ev)return shell(loadingView(),true);
+  var e=S.ev;
+  var tabs=[['people','Registrations'],['checkin','Check-in'],['judging','Judging'],['setup','Setup']];
+  var body=S.tab==='people'?peopleTab():S.tab==='checkin'?checkinTab():S.tab==='judging'?judgingTab():setupTab();
+  return shell('<main class="wrap pagepad"><a class="link back" href="#/">All events</a><h1 class="title">'+esc(e.name)+'</h1>'+
+    '<p class="sub" style="margin-top:6px">'+(e.starts_on?fmtDate(e.starts_on)+'. ':'')+plural(S.people.length,'person','people')+' in '+plural(S.teams.length,'team')+'.</p>'+
+    '<nav class="tabs" aria-label="Sections">'+tabs.map(function(t){return '<button data-a="tab" data-v="'+t[0]+'"'+(S.tab===t[0]?' aria-current="page"':'')+'>'+t[1]+'</button>'}).join('')+'</nav>'+body+'</main>',true);
+}
+
+function applyLink(){return base()+'#/apply/'+S.ev.slug}
+function peopleTab(){
+  var e=S.ev, q=S.q.trim().toLowerCase();
+  var teams=S.teams.filter(function(t){
+    if(!q)return true;
+    return (t.name+' '+teamPeople(t.id).map(function(p){return p.name+' '+p.email}).join(' ')).toLowerCase().indexOf(q)>-1;
+  });
+  var dupes=emailDupes();
+  var unsent=S.people.filter(function(p){return p.email&&!p.pass_email_sent_at}).length;
+  var emailLine='<p class="small" style="margin-top:8px">'+(unsent?plural(unsent,'person has','people have')+' not been emailed their pass link yet. <button class="link" data-a="emailall">Email pass links now</button>':(S.people.length?'Everyone with an email address has been emailed their pass link.':''))+'</p>';
+  var rows=teams.map(function(t){
+    var ps=teamPeople(t.id), bad=teamIssueCount(t), open=!!S.open[t.id];
+    var inn=ps.filter(function(p){return p.checked_in_at}).length;
+    var head='<button class="itemhead" data-a="toggle" data-id="'+t.id+'" aria-expanded="'+open+'"><span><span class="nm">'+esc(t.name)+'</span><br><span class="sm">'+esc(t.university)+', '+plural(ps.length,'person','people')+'</span></span><span>'+(bad?'<span class="flagtxt">'+bad+' to fix</span>':'<span class="sm">'+(inn?inn+' here':'')+'</span>')+'</span></button>';
+    var body='';
+    if(open){
+      body='<div class="people">'+ps.map(function(p){
+        function f(k,type,issue){return '<div><input class="in'+(issue?' bad':'')+'" data-edit="1" data-c="pf" data-pid="'+p.id+'" data-f="'+k+'" type="'+type+'" value="'+esc(p[k])+'" aria-label="'+k+' of '+esc(p.name||'person')+'"><div class="msg">'+esc(issue)+'</div></div>'}
+        var em=emailIssue(p.email)||((dupes[(p.email||'').trim().toLowerCase()]||0)>1?'Email is used twice':'');
+        return '<div class="person">'+f('name','text',nameIssue(p.name))+f('email','email',em)+f('phone','tel',phoneIssue(p.phone))+'<div class="mact"><button class="link small" data-a="emailone" data-id="'+p.id+'">'+(p.pass_email_sent_at?'Email again':'Email pass')+'</button><button class="link small" data-a="delperson" data-id="'+p.id+'">Remove</button>'+(p.pass_email_sent_at?'<span class="sm">Emailed '+fmtTime(p.pass_email_sent_at)+'</span>':'')+'</div></div>';
+      }).join('')+'<div class="row"><button class="btn small" data-a="addperson" data-id="'+t.id+'">Add a person</button><button class="link small" data-a="delteam" data-id="'+t.id+'">Remove this team</button></div></div>';
+    }
+    return '<div class="item">'+head+body+'</div>';
+  }).join('');
+  return '<div class="box"><b>Registration link</b><p class="hint">Send this to participants. They only see the registration form and their own team\'s pass.</p>'+
+    '<div class="linkrow"><input class="in" id="applylink" readonly value="'+esc(applyLink())+'" aria-label="Registration link"><button class="btn primary" data-a="copyapply">Copy link</button></div>'+
+    '<p class="small" style="margin-top:12px">'+(e.reg_open?'Registration is open. <button class="link" data-a="toggleReg">Close it</button>':'Registration is closed. <button class="link" data-a="toggleReg">Open it again</button>')+'</p>'+emailLine+'</div>'+
+    '<div class="row" style="margin-bottom:12px"><input class="in search" id="q" data-i="q" type="search" placeholder="Search teams or people" aria-label="Search teams or people" value="'+esc(S.q)+'"><span class="grow"></span><button class="btn small" data-a="import">Import from a sheet</button><button class="btn small" data-a="export">Download CSV</button></div>'+
+    (rows?'<div class="list">'+rows+'</div>':'<p class="empty">'+(S.teams.length?'No teams match your search.':'No registrations yet. They will appear here as soon as someone registers.')+'</p>');
+}
+
+function exportHere(){
+  function q(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+  var tmap={};S.teams.forEach(function(t){tmap[t.id]=t});
+  var list=S.people.filter(function(p){return p.checked_in_at}).sort(function(a,b){return a.checked_in_at.localeCompare(b.checked_in_at)});
+  var out=['Name,Team,University,Email,Phone,Pass code,Checked in at'];
+  list.forEach(function(p){var t=tmap[p.team_id]||{};var when='';try{when=new Date(p.checked_in_at).toLocaleString()}catch(e){}out.push([p.name,t.name,t.university,p.email,p.phone,p.pass_code,when].map(q).join(','))});
+  return out.join('\n');
+}
+function checkinTab(){
+  var total=S.people.length, inn=S.people.filter(function(p){return p.checked_in_at}).length;
+  var q=S.cq.trim().toLowerCase(), body='';
+  var tmap={};S.teams.forEach(function(t){tmap[t.id]=t});
+  var here=S.cview==='here';
+  if(q){
+    var h=S.people.filter(function(p){return ((p.name||'')+' '+p.pass_code+' '+(tmap[p.team_id]?tmap[p.team_id].name:'')).toLowerCase().indexOf(q)>-1}).slice(0,8);
+    body=h.length?h.map(function(p){
+      var t=tmap[p.team_id], isIn=!!p.checked_in_at;
+      return '<div class="hit"><div><b>'+esc(p.name)+'</b><small>'+esc(t?t.name:'')+', '+esc(p.pass_code)+(isIn?', here since '+fmtTime(p.checked_in_at):'')+'</small></div><button class="btn small'+(isIn?'':' primary')+'" data-a="tgl" data-id="'+p.id+'">'+(isIn?'Undo':'Check in')+'</button></div>';
+    }).join(''):'<p class="empty">No match. Try another spelling.</p>';
+  }else if(here){
+    var list=S.people.filter(function(p){return p.checked_in_at}).sort(function(a,b){return b.checked_in_at.localeCompare(a.checked_in_at)});
+    body=list.length?'<div class="list">'+list.map(function(p){
+      var t=tmap[p.team_id];
+      return '<div class="hit"><div><b>'+esc(p.name)+'</b><small>'+esc(t?t.name:'')+', '+esc(p.pass_code)+'</small></div><span class="sm">'+fmtTime(p.checked_in_at)+'</span></div>';
+    }).join('')+'</div>':'<p class="empty">Nobody has checked in yet.</p>';
+  }else{
+    var groups=S.teams.map(function(t){return {t:t,miss:teamPeople(t.id).filter(function(p){return !p.checked_in_at})}}).filter(function(g){return g.miss.length});
+    body=groups.length?'<div class="list">'+groups.map(function(g){
+      return '<div class="item"><div class="itemhead" style="cursor:default"><span><span class="nm">'+esc(g.t.name)+'</span><br><span class="sm">'+g.miss.map(function(p){return esc(p.name)}).join(', ')+'</span></span></div></div>';
+    }).join('')+'</div>':(total?'<p class="empty">Everyone is here.</p>':'<p class="empty">Nobody has registered yet.</p>');
+  }
+  var views='';
+  if(!q)views='<div class="row" style="margin:22px 0 10px;justify-content:space-between"><div class="tabs" style="margin:0;border:0;gap:18px"><button data-a="cview" data-v="missing"'+(here?'':' aria-current="page"')+'>Still to arrive ('+(total-inn)+')</button><button data-a="cview" data-v="here"'+(here?' aria-current="page"':'')+'>Checked in ('+inn+')</button></div>'+(here&&inn?'<button class="btn small" data-a="dlhere">Download checked-in sheet</button>':'')+'</div>';
+  return '<div class="count"><span class="n">'+inn+'</span><span class="t">of '+total+' checked in.<br>'+(total-inn)+' still to arrive.</span></div>'+
+    '<div class="row" style="margin-bottom:4px"><button class="btn primary" data-a="scan">Scan a pass</button><input class="in search" id="cq" data-i="cq" type="search" placeholder="Or search a name, team or code" aria-label="Search for a participant" value="'+esc(S.cq)+'"></div>'+views+body;
+}
+
+function judgingTab(){
+  var e=S.ev, round=e.round, rows=ranking(round), miss=missingScores(round);
+  var judgesHtml=S.judges.map(function(j){
+    var p=judgeProgress(round,j.id), pct=p.total?Math.round(p.done/p.total*100):0;
+    return '<div class="jrow"><div><b>'+esc(j.name)+'</b> <span class="sm">'+p.done+' of '+p.total+' scored</span><div class="meter"><i style="width:'+pct+'%"></i></div></div><div class="row"><button class="btn small" data-a="copyjudge" data-id="'+j.id+'">Copy link</button><button class="link small" data-a="deljudge" data-id="'+j.id+'">Remove</button></div></div>';
+  }).join('');
+  var cut=round===1?S.fcount:e.prize_count;
+  var tie=rows.length>cut&&rows[cut-1].avg!=null&&rows[cut].avg!=null&&rows[cut-1].avg.toFixed(1)===rows[cut].avg.toFixed(1);
+  var unc=round===1?eligible(1).filter(function(t){return S.judges.length&&!S.judges.some(function(j){return judgeCovers(j.id,t.id,1)})}):[];
+  var uncNote=unc.length?'<p class="note flag"><b>'+plural(unc.length,'team has','teams have')+' no judge.</b> '+esc(unc.slice(0,3).map(function(t){return t.name}).join(', '))+(unc.length>3?' and more':'')+'. Open Setup to choose which judge scores them.</p>':'';
+  var table='';
+  if(rows.length){
+    table='<div class="scroll"><table class="lb"><thead><tr><th></th><th>Team</th>'+S.judges.map(function(j){return '<th class="jc">'+esc(first(j.name))+'</th>'}).join('')+'<th style="text-align:right">Average</th></tr></thead><tbody>';
+    rows.forEach(function(x,i){
+      var inCut=i<cut&&!e.announced&&!(round===1&&S.teams.some(function(t){return t.is_finalist}));
+      table+='<tr class="'+(inCut?'in':'')+'"><td class="rk">'+(i+1)+'</td><td class="tn">'+esc(x.t.name)+'</td>'+S.judges.map(function(j){
+        var en=entry(round,j.id,x.t.id);
+        return '<td class="jc">'+(en&&en.recused?'C':(en&&en.marks?Math.round(wscore(en.marks)):'&ndash;'))+'</td>';
+      }).join('')+'<td class="av">'+(x.avg==null?'&ndash;':x.avg.toFixed(1))+'</td></tr>';
+      if(inCut&&i===cut-1&&rows.length>cut)table+='<tr class="cut"><td colspan="'+(3+S.judges.length)+'"></td></tr>';
+    });
+    table+='</tbody></table></div>';
+  }
+  var ctl='';
+  if(e.announced){
+    var w=ranking(2).slice(0,e.prize_count);
+    ctl='<h2 class="sec">Winners</h2><div class="list">'+w.map(function(x,i){return '<div class="win"><span class="num">'+(i+1)+'</span><div><h2>'+esc(x.t.name)+'</h2><p class="sm">'+esc(x.t.university)+'</p></div><span class="nm sc">'+(x.avg==null?'':x.avg.toFixed(1))+'</span></div>'}).join('')+'</div>'+
+      '<div class="row" style="margin-top:14px"><button class="btn" data-a="copywin">Copy results</button><button class="btn" data-a="unannounce">Reopen scoring</button><button class="btn" data-a="togglescores">'+(e.scores_visible?'Hide scores from teams':'Show scores to teams')+'</button></div>';
+  }else if(round===1){
+    ctl='<div class="row" style="margin:16px 0"><span>Advance the top</span><div class="stepper"><button data-a="fstep" data-v="-1" aria-label="Fewer teams">&minus;</button><output>'+S.fcount+'</output><button data-a="fstep" data-v="1" aria-label="More teams">+</button></div><span>teams to the finals</span><button class="btn primary" data-a="advance"'+(rows.some(function(r){return r.avg!=null})?'':' disabled')+'>Advance</button></div>';
+  }else{
+    ctl='<div class="row" style="margin:16px 0"><span>Prizes</span><div class="stepper"><button data-a="pstep" data-v="-1" aria-label="Fewer prizes">&minus;</button><output>'+e.prize_count+'</output><button data-a="pstep" data-v="1" aria-label="More prizes">+</button></div><button class="btn primary" data-a="announce"'+(rows.some(function(r){return r.avg!=null})?'':' disabled')+'>Announce winners</button><button class="btn" data-a="reopen">Back to round 1</button></div>';
+  }
+  return '<h2 class="sec" style="margin-top:0">Judges</h2><p class="hint" style="margin:0 0 6px">Each judge opens their own link on their phone. They only see teams to score and their own scores.</p>'+
+    (judgesHtml?'<div class="list">'+judgesHtml+'</div>':'<p class="empty" style="padding:12px 0">No judges yet. Add the first one below.</p>')+
+    '<div class="row" style="margin-top:12px"><input class="in search" id="jn" placeholder="Judge name" data-enter="addjudge" aria-label="Judge name"><button class="btn small" data-a="addjudge">Add judge</button></div>'+
+    '<h2 class="sec">'+(round===1?'Round 1: everyone pitches':'Finals')+'</h2>'+
+    (rows.length?'<p class="sub" style="margin-top:0">'+plural(rows.length,'team')+(round===1?' pitched. ':' in the finals. ')+(miss?plural(miss,'score is','scores are')+' still missing.':'All scores are in.')+'</p>':'<p class="sub" style="margin-top:0">'+(round===1?'Teams appear here once someone from the team is checked in.':'No finalists yet.')+'</p>')+
+    uncNote+(e.announced?'':ctl)+(tie&&!e.announced?'<p class="note flag"><b>Tie at the cut.</b> '+esc(rows[cut-1].t.name)+' and '+esc(rows[cut].t.name)+' have the same average. Decide with your head judge before you continue.</p>':'')+table+(e.announced?ctl:'');
+}
+
+function localInput(d){d=new Date(d);var p=function(n){return String(n).padStart(2,'0')};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes())}
+function defaultSendLocal(){
+  if(!S.ev.starts_on)return '';
+  var q=S.ev.starts_on.split('-');
+  return localInput(new Date(+q[0],+q[1]-1,+q[2]-1,18,0));
+}
+function remDraft(){
+  if(!S.remDraft){var r=S.ev.reminder||{};S.remDraft={enabled:!!r.enabled,venue:r.venue||'',time:r.time||'',notes:r.notes||'',send_local:r.send_at?localInput(r.send_at):defaultSendLocal()}}
+  return S.remDraft;
+}
+function reminderHtml(){
+  var e=S.ev,d=remDraft(),r=e.reminder||{},status;
+  if(e.reminder_sent_at)status='Sent to everyone on '+new Date(e.reminder_sent_at).toLocaleString()+'.';
+  else if(r.enabled&&r.send_at)status='Scheduled for '+new Date(r.send_at).toLocaleString()+'. It goes out by itself within about 15 minutes of that time.';
+  else status='Not scheduled yet.';
+  return '<h2 class="sec">Reminder email</h2><p class="hint" style="margin:0 0 10px">Send participants the venue and other details with a link to their pass. Schedule it, for example, the evening before the event.</p>'+
+    '<div class="box">'+
+    '<div class="fld"><label for="r-venue">Venue</label><input class="in" id="r-venue" data-edit="1" data-i="rem" data-f="venue" value="'+esc(d.venue)+'" placeholder="Building, room and city"></div>'+
+    '<div class="fld"><label for="r-time">Start time</label><input class="in" id="r-time" data-edit="1" data-i="rem" data-f="time" value="'+esc(d.time)+'" placeholder="9:00 AM" style="max-width:220px"></div>'+
+    '<div class="fld"><label for="r-notes">Other details</label><textarea class="in" id="r-notes" rows="4" data-edit="1" data-i="rem" data-f="notes" placeholder="What to bring, parking, a phone number to call">'+esc(d.notes)+'</textarea></div>'+
+    '<label class="row" style="margin:6px 0"><input type="checkbox" id="r-on" style="width:20px;height:20px" data-edit="1" data-i="rem" data-f="enabled"'+(d.enabled?' checked':'')+'> Send it automatically</label>'+
+    '<div class="fld"><label for="r-when">Send on (your local time)</label><input class="in" id="r-when" type="datetime-local" data-edit="1" data-i="rem" data-f="send_local" value="'+esc(d.send_local)+'" style="max-width:260px"><div class="hint">Suggested: the evening before the event.</div></div>'+
+    '<p class="small" style="margin:6px 0 12px"><b>'+esc(status)+'</b></p>'+
+    '<div class="row"><button class="btn primary" data-a="savereminder">Save reminder</button><button class="btn" data-a="remtest">Send me a test</button><button class="btn" data-a="remnow">Send to everyone now</button></div></div>';
+}
+async function remSave(quiet){
+  var d=remDraft();
+  if(d.enabled&&!d.send_local){toast('Choose when to send the reminder');return false}
+  if(d.enabled&&!d.venue.trim()){toast('Add the venue so the reminder is useful');return false}
+  var iso=null;
+  if(d.send_local){var dt=new Date(d.send_local);if(isNaN(dt.getTime())){toast('That send time is not valid');return false}iso=dt.toISOString()}
+  if(d.enabled&&iso&&new Date(iso)<new Date()&&!window.confirm('That time has already passed, so the reminder will go out within about 15 minutes. Continue?'))return false;
+  var r=await sb.rpc('save_reminder',{p_event:S.ev.id,p_reminder:{enabled:d.enabled,venue:d.venue.trim(),time:d.time.trim(),notes:d.notes.trim(),send_at:iso}});
+  if(r.error){toast(errMsg(r.error));return false}
+  S.ev=r.data;S.remDraft=null;
+  if(!quiet)toast('Reminder saved');
+  render();return true;
+}
+function certDraft(){return S.certDraft||(S.certDraft=JSON.parse(JSON.stringify(S.ev.certificate)))}
+function assignHtml(){
+  if(!S.judges.length)return '<p class="empty" style="padding:6px 0">Add your judges in the Judging tab first.</p>';
+  var total=S.teams.length;
+  var rows=S.judges.map(function(j){var n=assignedIds(j.id).length;return '<div class="jrow"><div><b>'+esc(j.name)+'</b> <span class="sm">'+(n?n+' of '+total+' teams':'All teams')+'</span></div><button class="btn small" data-a="assign" data-id="'+j.id+'">Choose teams</button></div>'}).join('');
+  var any=S.assign.length>0;
+  return '<div class="list">'+rows+'</div><div class="row" style="margin-top:12px">'+(S.judges.length>1?'<button class="btn small" data-a="splitjudges">Split teams evenly between judges</button>':'')+(any?'<button class="btn small" data-a="clearassign">Every judge scores every team</button>':'')+'</div>';
+}
+function afterHtml(){
+  var e=S.ev,d=certDraft(),c=certCfg(d),sg=d.signers||[];
+  while(sg.length<2)sg.push({name:'',role:''});d.signers=sg;
+  var hasBg=!!d.bg;
+  var bgNote=hasBg?'Your design is uploaded. <button class="link" data-a="rmbg">Remove it</button>':'Using the built-in design.';
+  var sign=[0,1].map(function(i){return '<div class="row" style="margin-bottom:8px"><input class="in" style="flex:1;min-width:140px" data-edit="1" data-i="certs" data-idx="'+i+'" data-f="name" value="'+esc(sg[i].name)+'" placeholder="Signer '+(i+1)+' name" aria-label="Signer '+(i+1)+' name"><input class="in" style="flex:1;min-width:140px" data-edit="1" data-i="certs" data-idx="'+i+'" data-f="role" value="'+esc(sg[i].role)+'" placeholder="Role, e.g. Event lead" aria-label="Signer '+(i+1)+' role"></div>'}).join('');
+  function rng(id,f,label,min,max,val){return '<div class="fld" style="flex:1;min-width:150px"><label for="'+id+'">'+label+'</label><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="1" value="'+val+'" data-edit="1" data-i="cert" data-f="'+f+'" style="width:100%;accent-color:var(--ink)"></div>'}
+  var fontOpts=Object.keys(FONTS).map(function(k){return '<option value="'+k+'"'+(c.name_font===k?' selected':'')+'>'+FONTS[k].label+'</option>'}).join('');
+  var textFields='';
+  if(c.show_text)textFields='<div class="fld"><label for="c-title">Title</label><input class="in" id="c-title" data-edit="1" data-i="cert" data-f="title" value="'+esc(c.title)+'"></div>'+
+    '<div class="fld"><label for="c-lead">Line above the name</label><input class="in" id="c-lead" data-edit="1" data-i="cert" data-f="lead" value="'+esc(c.lead)+'"></div>'+
+    '<div class="fld"><label for="c-body">Text below the name</label><textarea class="in" id="c-body" rows="3" data-edit="1" data-i="cert" data-f="body">'+esc(c.body)+'</textarea><div class="hint">You can use {name}, {team} and {event}.</div></div>'+
+    '<div class="fld"><label>Signatures (optional)</label>'+sign+'</div>'+
+    '<div class="fld"><label for="c-col">Text color</label><select class="in" id="c-col" data-edit="1" data-i="cert" data-f="color" style="max-width:200px"><option value="dark"'+(c.color!=='light'?' selected':'')+'>Dark</option><option value="light"'+(c.color==='light'?' selected':'')+'>Light</option></select></div>';
+  return '<h2 class="sec">After the event</h2>'+
+    '<div class="box"><b>Team scores</b><p class="hint">Each team can see only its own scores (averages across judges, no judge names) from a link on its pass.</p><div class="row" style="margin-top:10px"><button class="btn'+(e.scores_visible?'':' primary')+'" data-a="togglescores">'+(e.scores_visible?'Hide scores from teams':'Show scores to teams')+'</button><span class="sm">'+(e.scores_visible?'Teams can see their scores now.':'Scores are hidden from teams.')+'</span></div></div>'+
+    '<div class="box"><b>Certificates</b><p class="hint">Participants download their own certificate from their pass page. Handy when you cannot print one for everyone.</p>'+
+    '<label class="row" style="margin:12px 0 6px"><input type="checkbox" style="width:20px;height:20px" data-edit="1" data-i="cert" data-f="enabled"'+(c.enabled?' checked':'')+'> Let participants download certificates <span class="sm">(saves when you tick it)</span></label>'+
+    '<label class="row" style="margin:0 0 14px"><input type="checkbox" style="width:20px;height:20px" data-edit="1" data-i="cert" data-f="checked_in_only"'+(c.checked_in_only?' checked':'')+'> Only for people who checked in</label>'+
+    '<div class="fld"><label for="c-bg">Your own certificate design (optional)</label><input type="file" id="c-bg" accept="image/png,image/jpeg,image/webp" data-c="certbg"><div class="hint">'+bgNote+' Use a landscape image, about 2000 by 1414 pixels, under 2 MB.</div></div>'+
+    (hasBg?'<label class="row" style="margin:0 0 14px"><input type="checkbox" id="c-showtext" style="width:20px;height:20px" data-edit="1" data-i="cert" data-f="show_text"'+(c.show_text?' checked':'')+'> Also write a title, text and signatures on my design <span class="sm">(leave off if it already has them)</span></label>':'')+
+    '<p style="font-weight:600;margin:6px 0 8px">Participant name</p>'+
+    '<div class="row"><div class="fld" style="flex:1;min-width:190px"><label for="c-font">Font</label><select class="in" id="c-font" data-edit="1" data-i="cert" data-f="name_font">'+fontOpts+'</select></div><div class="fld"><label for="c-ncol">Color</label><input type="color" id="c-ncol" data-edit="1" data-i="cert" data-f="name_color" value="'+esc(c.name_color||'#241B35')+'" style="width:64px;height:42px;padding:2px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface)"></div></div>'+
+    '<div class="row">'+rng('c-size','name_size','Size',60,320,+c.name_size||170)+rng('c-x','xpos','Left and right',5,95,+c.xpos)+rng('c-y','ypos','Up and down',10,90,+c.ypos)+'</div>'+
+    '<label class="row" style="margin:4px 0 8px"><input type="checkbox" id="c-showdate" style="width:20px;height:20px" data-edit="1" data-i="cert" data-f="show_date"'+(c.show_date?' checked':'')+'> Show the event date</label>'+
+    (c.show_date?'<div class="row">'+rng('c-dx','date_x','Date left and right',5,95,+c.date_x)+rng('c-dy','date_y','Date up and down',5,95,+c.date_y)+'</div>':'')+
+    textFields+
+    '<p class="hint" style="margin:10px 0 6px"><b>Tip:</b> click the preview to place the name exactly where you want it.</p>'+
+    '<canvas id="certlive" width="2000" height="1414" style="width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:crosshair;display:block" aria-label="Certificate preview. Click to place the name."></canvas>'+
+    '<div class="row" style="margin-top:14px"><button class="btn primary" data-a="savecert">Save certificate settings</button></div></div>';
+}
+function setupTab(){
+  var e=S.ev, locked=S.scores.length>0;
+  var cd=S.critDraft||(S.critDraft=JSON.parse(JSON.stringify(e.criteria)));
+  var crits=cd.map(function(c,i){
+    return '<div class="crow"><input class="in" data-edit="1" data-i="cl" data-idx="'+i+'" value="'+esc(c.label)+'" aria-label="Criterion name"'+(locked?' disabled':'')+'><input class="in" data-edit="1" data-i="cw" data-idx="'+i+'" type="number" min="1" max="100" value="'+esc(c.weight)+'" aria-label="Weight"'+(locked?' disabled':'')+'><input class="in hintin" data-edit="1" data-i="ch" data-idx="'+i+'" value="'+esc(c.hint||'')+'" placeholder="What judges should look for" aria-label="Description"'+(locked?' disabled':'')+'>'+(locked?'':'<button class="link small" data-a="delcrit" data-v="'+i+'">Remove</button>')+'</div>';
+  }).join('');
+  return '<h2 class="sec" style="margin-top:0">Event details</h2>'+
+    '<div class="fld"><label for="s-name">Name</label><input class="in" id="s-name" data-edit="1" data-c="evf" data-f="name" value="'+esc(e.name)+'"></div>'+
+    '<div class="fld"><label for="s-date">Date</label><input class="in" id="s-date" data-edit="1" type="date" data-c="evf" data-f="starts_on" value="'+esc(e.starts_on||'')+'" style="max-width:220px"></div>'+
+    '<div class="fld"><label for="s-site">Website address (used in emails)</label><input class="in" id="s-site" data-edit="1" data-c="siteurl" value="'+esc(e.site_url||(/^https?:/.test(location.protocol)?base():''))+'" placeholder="https://your-site.netlify.app/"><div class="hint">Where you host Runsheet. Pass links in emails point here.</div></div>'+
+    '<div class="row"><div class="fld"><label for="s-min">Smallest team</label><input class="in" id="s-min" data-edit="1" type="number" min="1" max="10" data-c="evf" data-f="min_team" value="'+e.min_team+'" style="width:110px"></div><div class="fld"><label for="s-max">Largest team</label><input class="in" id="s-max" data-edit="1" type="number" min="1" max="10" data-c="evf" data-f="max_team" value="'+e.max_team+'" style="width:110px"></div></div>'+
+    '<h2 class="sec">Judging criteria</h2><p class="hint" style="margin:0 0 12px">Each event has its own. Scores run from 1 to 10 and weights are relative, so they do not need to add up to 100.'+(locked?' Criteria are locked because judges have started scoring.':'')+'</p>'+
+    crits+(locked?'':'<div class="row" style="margin-top:8px"><button class="btn small" data-a="addcrit"'+(cd.length>=8?' disabled':'')+'>Add a criterion</button><button class="btn primary small" data-a="savecrit">Save criteria</button></div>')+
+    '<h2 class="sec">Teams for each judge</h2><p class="hint" style="margin:0 0 10px">By default every judge scores every team. To split teams between judges, choose them here. This applies to round 1. In the finals every judge scores every finalist.</p>'+assignHtml()+reminderHtml()+afterHtml()+'<h2 class="sec">Invite organizers</h2><p class="hint" style="margin:0 0 8px">Volunteers who help at the gate count as organizers. Share this code. They create an account, choose &ldquo;Join with a code&rdquo;, and enter it.</p>'+
+    '<div class="linkrow" style="max-width:360px"><input class="in" readonly value="'+esc(e.join_code)+'" aria-label="Join code" style="font-weight:700;letter-spacing:.1em"><button class="btn" data-a="copycode">Copy</button></div>'+
+    '<h2 class="sec">Remove this event</h2><p class="hint" style="margin:0 0 10px">Deletes the event with every registration and score. This cannot be undone.</p><button class="btn" data-a="delevent">Delete event</button>';
+}
+
+/* ---------- public: apply ---------- */
+function newForm(n){var m=[];for(var i=0;i<Math.max(1,n);i++)m.push({name:'',email:'',phone:''});return {team:'',uni:'',members:m}}
+async function bootApply(slug){
+  S.pub=undefined;render();
+  var r=await sb.rpc('get_public_event',{p_slug:slug});
+  S.pub=r.data||null;
+  if(S.pub)S.form=newForm(S.pub.min_team);
+  render();
+}
+function applyView(){
+  if(S.pub===undefined)return shell(loadingView(),false);
+  if(!S.pub)return shell('<main class="narrow"><h1>Link not found</h1><p class="sub">This registration link is not valid. Check with the organizers that you copied it in full.</p></main>',false);
+  var p=S.pub, f=S.form;
+  var saved='';try{saved=localStorage.getItem('rs-pass-'+S.r.arg)||''}catch(e){}
+  if(!p.reg_open)return shell('<main class="narrow"><p class="muted">'+esc(p.name)+'</p><h1>Registration is closed</h1><p class="sub">The organizers are not taking new teams right now.</p>'+(saved?'<p style="margin-top:18px"><a class="link" href="#/pass/'+saved+'">View your team\'s pass</a></p>':'')+'</main>',false);
+  var mem=f.members.map(function(m,i){
+    function fl(k,label,type){return '<div class="fld"><label for="f-m'+i+'-'+k+'">'+label+'</label><input class="in" id="f-m'+i+'-'+k+'" data-i="fm" data-idx="'+i+'" data-f="'+k+'" type="'+type+'" value="'+esc(m[k])+'" autocomplete="off"><div class="msg" id="e-m'+i+'-'+k+'"></div></div>'}
+    return '<div style="border-top:1px solid var(--line);padding-top:16px;margin-top:8px"><div class="row" style="justify-content:space-between;margin-bottom:8px"><b>Person '+(i+1)+'</b>'+(f.members.length>p.min_team?'<button class="link small" data-a="rmmem" data-v="'+i+'">Remove</button>':'')+'</div>'+fl('name','Full name','text')+fl('email','Email','email')+fl('phone','Mobile number','tel')+'</div>';
+  }).join('');
+  return shell('<main class="narrow"><p class="muted">'+esc(p.name)+(p.starts_on?', '+fmtDate(p.starts_on):'')+'</p><h1>Register your team</h1><p class="sub">Teams of '+(p.min_team===p.max_team?p.min_team:p.min_team+' to '+p.max_team)+'. Double check emails, your pass is tied to them.</p>'+
+    (saved?'<p class="note">You already registered a team from this device. <a class="link" href="#/pass/'+saved+'">View your pass</a></p>':'')+
+    '<div style="height:20px"></div><div class="fld"><label for="f-team">Team name</label><input class="in" id="f-team" data-i="ft" data-f="team" value="'+esc(f.team)+'" autocomplete="off"><div class="msg" id="e-team"></div></div>'+
+    '<div class="fld"><label for="f-uni">University or organisation</label><input class="in" id="f-uni" data-i="ft" data-f="uni" value="'+esc(f.uni)+'" autocomplete="off"><div class="msg" id="e-university"></div></div>'+mem+
+    '<div class="row" style="margin-top:12px">'+(f.members.length<p.max_team?'<button class="btn" data-a="addmem">Add a person</button>':'')+'<button class="btn primary" data-a="submit" id="subbtn">Register team</button></div><p class="msg" id="e-form" style="margin-top:10px"></p></main>',false);
+}
+async function submitForm(){
+  var f=S.form, p=S.pub, btn=$('subbtn');
+  document.querySelectorAll('.msg').forEach(function(x){x.textContent=''});
+  document.querySelectorAll('.in.bad').forEach(function(x){x.classList.remove('bad')});
+  if(btn){btn.disabled=true;btn.textContent='Registering...'}
+  var r=await sb.rpc('register_team',{p_slug:S.r.arg,p_team:f.team,p_university:f.uni,p_members:f.members});
+  if(btn){btn.disabled=false;btn.textContent='Register team'}
+  if(r.error){var ef=$('e-form');if(ef)ef.textContent=errMsg(r.error);return}
+  var d=r.data||{};
+  if(!d.ok){
+    var firstEl=null;
+    (d.errors||[]).forEach(function(er){
+      var id='e-'+String(er.field).replace('.','-'), el=$(id);
+      if(el){el.textContent=er.msg}
+      var inp=$(id.replace(/^e-m/,'f-m').replace(/^e-team$/,'f-team').replace(/^e-university$/,'f-uni'));
+      if(inp){inp.classList.add('bad');if(!firstEl)firstEl=inp}
+      if(er.field==='form'){var fe=$('e-form');if(fe)fe.textContent=er.msg}
+    });
+    if(firstEl)firstEl.focus();
+    return;
+  }
+  try{localStorage.setItem('rs-pass-'+S.r.arg,d.token)}catch(e){}
+  S.justRegistered=d.token;S.mail='sending';
+  sendPassEmails(d.token);
+  go('#/pass/'+d.token);
+}
+async function sendPassEmails(token){
+  try{
+    var r=await sb.functions.invoke('send-pass',{body:{token:token}});
+    var d=r.data||{};
+    if(r.error)S.mail='failed';
+    else if(d.error==='email_not_configured'||d.error==='site_not_set')S.mail='off';
+    else if(d.ok&&(d.sent>0||!d.failed))S.mail='sent';
+    else S.mail='failed';
+  }catch(e){S.mail='failed'}
+  if(S.r.name==='pass')render();
+}
+
+/* ---------- public: pass ---------- */
+async function bootPass(token){
+  S.passData=undefined;S.passIdx=0;render();
+  var r=await sb.rpc('get_pass',{p_token:token});
+  S.passData=r.data||null;
+  if(S.passData&&S.r.arg2){var ix=S.passData.members.map(function(m){return m.code}).indexOf(S.r.arg2);if(ix>-1)S.passIdx=ix}
+  render();
+}
+function qrSvg(text){
+  if(typeof qrcode==='undefined')return '<div style="padding:12px;color:#333;font-size:13px">'+esc(text)+'</div>';
+  try{
+    var q=qrcode(0,'M');q.addData(text);q.make();
+    var n=q.getModuleCount(),d='';
+    for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(q.isDark(r,c))d+='M'+c+' '+r+'h1v1h-1z';
+    return '<svg viewBox="-2 -2 '+(n+4)+' '+(n+4)+'" role="img" aria-label="QR code for pass '+esc(text)+'" shape-rendering="crispEdges"><rect x="-2" y="-2" width="'+(n+4)+'" height="'+(n+4)+'" fill="#fff"/><path d="'+d+'" fill="#000"/></svg>';
+  }catch(e){return esc(text)}
+}
+function passView(){
+  var d=S.passData;
+  if(d===undefined)return shell(loadingView(),false);
+  if(!d)return shell('<main class="narrow"><h1>Pass not found</h1><p class="sub">This link is not valid. Use the link you were shown right after registering.</p></main>',false);
+  var m=d.members, idx=clamp(S.passIdx,0,m.length-1), p=m[idx], parts=String(p.name).trim().split(/\s+/);
+  var tabs=m.length>1?'<div class="ptabs" role="group" aria-label="Choose a teammate">'+m.map(function(x,i){return '<button data-a="pass" data-v="'+i+'" aria-pressed="'+(i===idx)+'">'+esc(first(x.name))+'</button>'}).join('')+'</div>':'';
+  var extra='';
+  if(d.scores_visible)extra+='<p class="passact" style="text-align:center;margin-top:18px"><a class="btn" href="#/results/'+esc(S.r.arg)+'" style="text-decoration:none;display:inline-block">View your team\'s scores</a></p>';
+  var c=d.certificate;
+  if(c){
+    if(!c.checked_in_only||p.checked_in)extra+='<p class="passact" style="text-align:center;margin-top:12px"><button class="btn primary" data-a="certdl">Download '+esc(first(p.name))+'\'s certificate</button></p>';
+    else extra+='<p class="hint" style="text-align:center;margin-top:12px">Certificates are for people who checked in at the event.</p>';
+  }
+  var mailNote='';
+  if(S.justRegistered&&S.justRegistered===S.r.arg){
+    if(S.mail==='sending')mailNote='<p class="note">Sending your pass link by email...</p>';
+    else if(S.mail==='sent')mailNote='<p class="note">We emailed your pass link to everyone on your team. If you do not see it, check your spam folder.</p>';
+    else if(S.mail==='failed')mailNote='<p class="note flag">We could not send the email. Save this page\'s link instead, it works any time.</p>';
+  }
+  return shell('<main class="narrow" style="max-width:420px"><h1 style="text-align:center">You are registered</h1><p class="sub" style="text-align:center;margin:8px auto 22px">Show this QR code at the gate. Save this page or take a screenshot.</p>'+mailNote+tabs+
+    '<div class="badge"><div class="band">'+esc(d.event.name)+'</div><div class="who">'+esc(parts[0])+'<br>'+esc(parts.slice(1).join(' ')||'\u00a0')+'</div><div class="team">'+esc(d.team.name)+'<br>'+esc(d.team.university)+'</div><div class="qr">'+qrSvg('RS:'+p.code)+'</div><div class="code">'+esc(p.code)+'</div>'+(p.checked_in?'<p class="here">You are checked in</p>':'')+'</div>'+extra+
+    '<p class="hint" style="text-align:center;margin-top:18px">Anyone with this link can see your team\'s passes, so share it only with your teammates.</p></main>',false);
+}
+
+/* ---------- public: judge ---------- */
+var judgeTimer=null;
+async function bootJudge(token){
+  S.jd=undefined;render();
+  await loadJudge(token);
+  clearInterval(judgeTimer);
+  judgeTimer=setInterval(function(){if(S.r.name==='judge'&&!S.sheet)loadJudge(token,true)},20000);
+}
+async function loadJudge(token,quiet){
+  var r=await sb.rpc('judge_get',{p_token:token});
+  S.jd=r.data||null;
+  if(quiet&&(S.sheet||editing()))return;
+  render();
+}
+function judgeView(){
+  var d=S.jd;
+  if(d===undefined)return shell(loadingView(),false);
+  if(!d)return shell('<main class="narrow"><h1>Link not found</h1><p class="sub">This judging link is not valid. Ask the organizers for a new one.</p></main>',false);
+  var ev=d.event, crit=ev.criteria;
+  var done=d.teams.filter(function(t){return t.marks}).length;
+  var rows=d.teams.map(function(t){
+    var st=t.marks?'You scored '+Math.round(wscore(t.marks,crit))+' of 100':'Not scored yet';
+    return '<div class="jrow"><div><span class="nm">'+esc(t.name)+'</span><br><span class="sm">'+esc(t.university)+'. '+st+'</span></div><button class="btn small'+(t.marks?'':' primary')+'" data-a="score" data-id="'+t.id+'"'+(ev.announced?' disabled':'')+'>'+(t.marks?'Edit':'Score')+'</button></div>';
+  }).join('');
+  return shell('<main class="narrow" style="max-width:600px"><p class="muted">'+esc(ev.name)+'</p><h1>'+(ev.round===1?'Round 1 pitches':'Finals')+'</h1><p class="sub">Hi '+esc(first(d.judge))+'. '+done+' of '+d.teams.length+' scored. Only you can see your scores.</p>'+
+    (ev.announced?'<p class="note">Scoring is closed for this event.</p>':'')+'<div style="height:14px"></div><div class="list">'+(rows||'<p class="empty">No teams are open for you to score yet. This page refreshes on its own.</p>')+'</div></main>',false);
+}
+function scoreSheet(m){
+  var crit=S.jd.event.criteria, tot=wscore(m.marks,crit);
+  return '<h2>'+esc(m.name)+'</h2><p class="hint" style="margin:0 0 6px">Scores run from 1 to 10.</p>'+
+    crit.map(function(c,i){
+      return '<div class="crit"><div class="lab"><b>'+esc(c.label)+'</b><span class="v" id="sv-'+i+'">'+m.marks[c.key]+'</span></div><p class="hint" style="margin:0 0 4px">'+esc(c.hint||'')+'</p><input type="range" min="1" max="10" step="1" value="'+m.marks[c.key]+'" data-i="sl" data-idx="'+i+'" aria-label="'+esc(c.label)+' score"></div>';
+    }).join('')+'<div class="tot" id="stot">'+tot.toFixed(1)+'<small>out of 100</small></div>'+
+    '<div class="srow"><button class="btn primary" data-a="savescore">Save score</button><button class="btn" data-a="close">Cancel</button></div>';
+}
+
+/* ---------- team scores page ---------- */
+async function bootResults(token){
+  S.res=undefined;render();
+  var r=await sb.rpc('get_team_results',{p_token:token});
+  S.res=r.data||null;render();
+}
+function resultsView(){
+  var d=S.res;
+  if(d===undefined)return shell(loadingView(),false);
+  if(!d)return shell('<main class="narrow"><h1>Link not found</h1><p class="sub">This link is not valid. Use the link from your team\'s pass.</p></main>',false);
+  var back='<p style="margin-top:22px"><a class="link" href="#/pass/'+esc(S.r.arg)+'">Back to your pass</a></p>';
+  if(!d.visible)return shell('<main class="narrow"><p class="muted">'+esc(d.event.name)+'</p><h1>Scores are not shared yet</h1><p class="sub">The organizers have not made scores available. Check back later.</p>'+back+'</main>',false);
+  var rounds=(d.rounds||[]).map(function(r){
+    var rows=d.criteria.map(function(c){
+      var v=+((r.by||{})[c.key]||0);
+      return '<div style="margin:12px 0"><div class="row" style="justify-content:space-between"><span>'+esc(c.label)+'</span><b>'+v.toFixed(1)+' <span class="sm">of 10</span></b></div><div class="meter" style="max-width:none"><i style="width:'+Math.round(v*10)+'%"></i></div></div>';
+    }).join('');
+    return '<div style="border-top:2px solid var(--ink);padding-top:14px;margin-top:26px"><div class="row" style="justify-content:space-between;align-items:flex-end"><h2 style="font-size:34px">'+(r.round===1?'Round 1':'Finals')+'</h2><span class="tot" style="margin:0">'+(+r.total).toFixed(1)+'<small>out of 100</small></span></div><p class="hint">Average of '+plural(r.judges,'judge')+'.</p>'+rows+'</div>';
+  }).join('');
+  return shell('<main class="narrow"><p class="muted">'+esc(d.event.name)+'</p><h1>'+esc(d.team.name)+'</h1><p class="sub">Your team\'s scores. Only your team can see this page.</p>'+(rounds||'<p class="empty">No scores were recorded for your team.</p>')+back+'</main>',false);
+}
+
+/* ---------- certificates ---------- */
+function loadImg(src){return new Promise(function(res,rej){var i=new Image();i.crossOrigin='anonymous';i.onload=function(){res(i)};i.onerror=function(){rej(new Error('image'))};i.src=src})}
+function certBgUrl(c){return c&&c.bg?SUPABASE_URL+'/storage/v1/object/public/cert-backgrounds/'+c.bg:''}
+function fillVars(s,v){return String(s||'').replace(/\{name\}/g,v.name).replace(/\{team\}/g,v.team).replace(/\{event\}/g,v.event)}
+function wrapText(ctx,text,maxW){
+  var words=String(text).split(/\s+/),lines=[],cur='';
+  words.forEach(function(w){var t=cur?cur+' '+w:w;if(ctx.measureText(t).width>maxW&&cur){lines.push(cur);cur=w}else cur=t});
+  if(cur)lines.push(cur);return lines;
+}
+var FONTS={'Great Vibes':{css:'"Great Vibes",cursive',w:'400',label:'Elegant script'},'Allura':{css:'"Allura",cursive',w:'400',label:'Formal script'},'Dancing Script':{css:'"Dancing Script",cursive',w:'500',label:'Flowing handwriting'},'Caveat':{css:'"Caveat",cursive',w:'500',label:'Casual handwriting'},'Big Shoulders Display':{css:'"Big Shoulders Display","Arial Narrow",Impact,sans-serif',w:'800',label:'Bold print'}};
+var imgCache={};
+function certCfg(c){
+  var o=Object.assign({xpos:50,ypos:46,name_font:'Great Vibes',name_size:170,name_color:'',date_x:50,date_y:93,color:'dark',signers:[]},c||{});
+  o.show_text=(c&&c.show_text!==undefined)?!!c.show_text:!(c&&c.bg);
+  o.show_date=(c&&c.show_date!==undefined)?!!c.show_date:!(c&&c.bg);
+  if(!FONTS[o.name_font])o.name_font='Great Vibes';
+  return o;
+}
+async function drawCert(canvas,c0,v){
+  var c=certCfg(c0),W=2000,H=1414;canvas.width=W;canvas.height=H;
+  var x=canvas.getContext('2d'),nm=String(v.name||''),F=FONTS[c.name_font];
+  try{await Promise.all([document.fonts.load(F.w+' 100px '+F.css,nm),document.fonts.load('800 100px "Big Shoulders Display"',String(c.title||'')),document.fonts.load('400 40px "Instrument Sans"'),document.fonts.load('600 40px "Instrument Sans"')])}catch(e){}
+  var light=c.color==='light',ink=light?'#FFFFFF':'#241B35',soft=light?'#E7E2F0':'#6B617A';
+  x.fillStyle=light&&!c.bg?'#241B35':'#FFFFFF';x.fillRect(0,0,W,H);
+  var drew=false,bg=certBgUrl(c);
+  if(bg){try{if(!imgCache[bg])imgCache[bg]=await loadImg(bg);x.drawImage(imgCache[bg],0,0,W,H);drew=true}catch(e){delete imgCache[bg]}}
+  if(!drew){x.strokeStyle=ink;x.lineWidth=6;x.strokeRect(70,70,W-140,H-140);x.fillStyle='#F3B02A';x.fillRect(W/2-90,112,180,14)}
+  var D=FONTS['Big Shoulders Display'].css,B='"Instrument Sans",system-ui,sans-serif';
+  x.textAlign='center';
+  var cx=W*(+c.xpos/100),ny=H*(+c.ypos/100);
+  if(c.show_text){
+    x.textBaseline='alphabetic';
+    x.fillStyle=ink;x.font='800 120px '+D;x.fillText(fillVars(c.title,v),W/2,ny-H*0.25,W*0.8);
+    x.fillStyle=soft;x.font='500 46px '+B;x.fillText(fillVars(c.lead,v),W/2,ny-H*0.12,W*0.8);
+    x.font='400 46px '+B;
+    wrapText(x,fillVars(c.body,v),W*0.6).forEach(function(line,i){x.fillText(line,W/2,ny+H*0.11+i*66)});
+    var sg=(c.signers||[]).filter(function(s){return s&&String(s.name||'').trim()});
+    sg.forEach(function(s,i){
+      var sx=sg.length===1?W/2:(i===0?W*0.3:W*0.7),y=H*0.78;
+      x.strokeStyle=soft;x.lineWidth=2;x.beginPath();x.moveTo(sx-190,y);x.lineTo(sx+190,y);x.stroke();
+      x.fillStyle=ink;x.font='600 40px '+B;x.fillText(s.name,sx,y+54);
+      x.fillStyle=soft;x.font='400 32px '+B;x.fillText(s.role||'',sx,y+98);
+    });
+  }
+  var size=clamp(+c.name_size||170,40,360),maxW=W*0.72;
+  do{x.font=F.w+' '+size+'px '+F.css;size-=4}while(x.measureText(nm).width>maxW&&size>40);
+  x.textBaseline='middle';x.fillStyle=c.name_color||ink;x.fillText(nm,cx,ny);
+  if(c.show_date&&v.date){x.textBaseline='middle';x.fillStyle=soft;x.font='400 36px '+B;x.fillText(v.date,W*(+c.date_x/100),H*(+c.date_y/100))}
+}
+var liveT=null;
+function sampleVars(){return {name:'Ayesha Khan',team:'Byte Bandits',event:S.ev?S.ev.name:'Your event',date:S.ev&&S.ev.starts_on?fmtDate(S.ev.starts_on):'14 November 2026'}}
+function drawLive(){var cv=$('certlive');if(cv&&S.ev)drawCert(cv,certDraft(),sampleVars())}
+function drawLiveSoon(){clearTimeout(liveT);liveT=setTimeout(drawLive,100)}
+async function downloadCert(){
+  var d=S.passData,p=d.members[clamp(S.passIdx,0,d.members.length-1)];
+  toast('Preparing your certificate...');
+  var cv=document.createElement('canvas');
+  await drawCert(cv,d.certificate,{name:p.name,team:d.team.name,event:d.event.name,date:d.event.starts_on?fmtDate(d.event.starts_on):''});
+  try{
+    cv.toBlob(function(b){
+      if(!b){toast('Could not create the certificate. Please try again.');return}
+      var a=document.createElement('a');a.href=URL.createObjectURL(b);
+      a.download='certificate-'+String(p.name).replace(/[^a-z0-9]+/gi,'-').toLowerCase()+'.png';
+      document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800);
+    },'image/png');
+  }catch(e){toast('Could not create the certificate. Please try again.')}
+}
+
+/* ---------- modal ---------- */
+function modal(){
+  var m=S.modal,b='';if(!m)return '';
+  if(m.type==='score')b=scoreSheet(m);
+  else if(m.type==='newevent')b='<h2>New event</h2><div class="fld"><label for="ne-name">Event name</label><input class="in" id="ne-name" data-enter="mkevent" placeholder="Autumn Hackathon 2026"></div><div class="fld"><label for="ne-date">Date (optional)</label><input class="in" id="ne-date" type="date" style="max-width:220px"></div><p class="msg" id="ne-msg"></p><div class="srow"><button class="btn primary" data-a="mkevent">Create event</button><button class="btn" data-a="close">Cancel</button></div>';
+  else if(m.type==='joinevent')b='<h2>Join with a code</h2><p class="hint" style="margin:0 0 10px">Ask the organizer for the event\'s join code.</p><div class="fld"><input class="in" id="je-code" data-enter="dojoin" aria-label="Join code" placeholder="Code" style="text-transform:uppercase;letter-spacing:.1em"></div><p class="msg" id="je-msg"></p><div class="srow"><button class="btn primary" data-a="dojoin">Join</button><button class="btn" data-a="close">Cancel</button></div>';
+  else if(m.type==='import')b='<h2>Import from a sheet</h2><p class="hint" style="margin:0 0 10px">Copy all rows from your Google Forms responses sheet, header included, or upload a CSV. We look for team, name, email, phone and university columns.</p><textarea id="imp" aria-label="Paste rows here" placeholder="Team name,Full name,Email,Phone,University"></textarea><div class="srow"><input type="file" id="impfile" accept=".csv,.tsv,.txt" data-c="impfile" aria-label="Upload a CSV file"></div><div class="srow"><button class="btn primary" data-a="doimport" id="impbtn">Import</button><button class="btn" data-a="close">Cancel</button></div>';
+  else if(m.type==='text')b='<h2>'+esc(m.title)+'</h2><textarea id="txt" readonly aria-label="'+esc(m.title)+'">'+esc(m.text)+'</textarea><div class="srow"><button class="btn primary" data-a="copytxt">Copy</button><button class="btn" data-a="close">Close</button></div>';
+  else if(m.type==='assign'){
+    var aj=S.judges.filter(function(x){return x.id===m.jid})[0]||{name:''};
+    b='<h2>Teams for '+esc(aj.name)+'</h2><p class="hint" style="margin:0 0 10px">Tick the teams this judge scores in round 1. Tick none, or every team, to let them score all teams.</p><div class="row" style="margin-bottom:8px"><button class="btn small" data-a="aall">Select all</button><button class="btn small" data-a="anone">Clear</button></div><div style="max-height:46vh;overflow:auto;border-top:1px solid var(--line)">'+
+      S.teams.map(function(t){return '<label class="hit" style="cursor:pointer"><span><b>'+esc(t.name)+'</b><small>'+esc(t.university)+'</small></span><input type="checkbox" data-i="ack" data-id="'+t.id+'"'+(m.sel[t.id]?' checked':'')+' style="width:22px;height:22px"></label>'}).join('')+'</div><div class="srow"><button class="btn primary" data-a="saveassign">Save</button><button class="btn" data-a="close">Cancel</button></div>';
+  }
+  else if(m.type==='certpreview')b='<h2>Certificate preview</h2><canvas id="certcv" style="width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff"></canvas><div class="srow"><button class="btn" data-a="close">Close</button></div>';
+  else if(m.type==='confirm')b='<h2>'+esc(m.title)+'</h2><p style="margin:6px 0 4px">'+esc(m.body)+'</p><div class="srow"><button class="btn primary" data-a="'+m.act+'">'+esc(m.label)+'</button><button class="btn" data-a="close">Go back</button></div>';
+  return '<div class="back2" data-a="closebg"><div class="sheet" role="dialog" aria-modal="true" aria-label="Dialog" tabindex="-1" id="sheet"'+(m.type==='certpreview'?' style="width:min(900px,100%)"':'')+'>'+b+'</div></div>';
+}
+
+/* ---------- render ---------- */
+function render(){
+  var a=document.activeElement,id=a&&a.id,ss=null,se=null;
+  try{ss=a.selectionStart;se=a.selectionEnd}catch(e){}
+  var n=S.r.name,h;
+  if(!S.ready)h=loadingView();
+  else if(n==='apply')h=applyView();
+  else if(n==='pass')h=passView();
+  else if(n==='judge')h=judgeView();
+  else if(n==='results')h=resultsView();
+  else if(!S.user)h=authView();
+  else if(n==='event')h=eventView();
+  else h=homeView();
+  app.innerHTML=h;
+  ov.innerHTML=modal();
+  if(S.modal&&S.modal.fresh){
+    S.modal.fresh=false;
+    var first_=ov.querySelector('input:not([type=file]):not([readonly]),textarea:not([readonly])')||$('sheet');
+    if(first_)first_.focus();
+  }else if(id){
+    var el=$(id);
+    if(el){el.focus();if(ss!=null){try{el.setSelectionRange(ss,se)}catch(e){}}}
+  }
+  if(S.r.name==='event'&&S.tab==='setup'&&$('certlive'))drawLive();
+}
+
+/* ---------- csv ---------- */
+function parseCSV(text,d){
+  var rows=[],row=[],f='',q=false,i,c;
+  for(i=0;i<text.length;i++){
+    c=text[i];
+    if(q){if(c==='"'){if(text[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;
+    else if(c===d){row.push(f);f=''}
+    else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}
+    else f+=c;
+  }
+  if(f!==''||row.length){row.push(f);rows.push(row)}
+  return rows.filter(function(r){return r.some(function(x){return x.trim()})});
+}
+async function importCSV(text){
+  text=String(text||'').trim();
+  if(!text)return {err:'Paste some rows or choose a file first.'};
+  var line=text.split('\n')[0], d=(line.indexOf('\t')>-1&&line.indexOf(',')<0)?'\t':',';
+  var rows=parseCSV(text,d);
+  if(rows.length<2)return {err:'Include the header row and at least one person.'};
+  var col={};
+  rows[0].map(function(x){return x.toLowerCase()}).forEach(function(x,i){
+    var k=/team/.test(x)?'team':/mail/.test(x)?'email':/phone|mobile|whatsapp|contact/.test(x)?'phone':/univers|institut|college|organi/.test(x)?'uni':/name/.test(x)?'name':null;
+    if(k&&col[k]==null)col[k]=i;
+  });
+  if(col.team==null||col.name==null)return {err:'We need a team column and a name column in the header row.'};
+  var byTeam={},order=[];
+  rows.slice(1).forEach(function(r){
+    var tn=(r[col.team]||'').trim()||'Unnamed team',k=tn.toLowerCase();
+    if(!byTeam[k]){byTeam[k]={name:tn,uni:col.uni!=null?(r[col.uni]||'').trim():'',people:[]};order.push(k)}
+    byTeam[k].people.push({name:(r[col.name]||'').trim(),email:col.email!=null?(r[col.email]||'').trim().toLowerCase():'',phone:col.phone!=null?(r[col.phone]||'').trim():''});
+  });
+  var newT=0,added=0,skipped=0,eid=S.ev.id;
+  for(var i=0;i<order.length;i++){
+    var g=byTeam[order[i]];
+    var t=S.teams.filter(function(x){return x.name.toLowerCase()===order[i]})[0];
+    if(!t){
+      var tr=await sb.from('teams').insert({event_id:eid,name:g.name.slice(0,80),university:g.uni.slice(0,120)}).select('id,name,university,token,is_finalist,created_at').single();
+      if(tr.error){skipped+=g.people.length;continue}
+      t=tr.data;S.teams.push(t);newT++;
+    }
+    for(var j=0;j<g.people.length;j++){
+      var p=g.people[j];
+      var pr=await sb.from('participants').insert({event_id:eid,team_id:t.id,name:p.name.slice(0,120),email:p.email.slice(0,200),phone:p.phone.slice(0,40)});
+      if(pr.error)skipped++;else added++;
+    }
+  }
+  return {t:newT,p:added,s:skipped};
+}
+function exportCSV(){
+  function q(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+  var tmap={};S.teams.forEach(function(t){tmap[t.id]=t});
+  var out=['Team,University,Name,Email,Phone,Pass code,Checked in'];
+  S.people.forEach(function(p){var t=tmap[p.team_id]||{};out.push([t.name,t.university,p.name,p.email,p.phone,p.pass_code,p.checked_in_at?fmtTime(p.checked_in_at):''].map(q).join(','))});
+  return out.join('\n');
+}
+function download(name,text){
+  try{
+    var b=new Blob([text],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');
+    a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);return true;
+  }catch(e){return false}
+}
+
+/* ---------- scanner ---------- */
+var scanStream=null,scanRaf=0,scanLast={code:'',t:0},detector=null;
+async function startScan(){
+  var box=$('scan');
+  box.innerHTML='<video id="vid" playsinline muted></video><div class="ov"><div class="res" id="scanres" aria-live="polite">Point the camera at a pass.</div><button class="btn" data-a="stopscan">Done</button></div>';
+  box.classList.add('on');
+  try{
+    scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});
+    var v=$('vid');v.srcObject=scanStream;await v.play();
+    if('BarcodeDetector' in window){try{detector=new window.BarcodeDetector({formats:['qr_code']})}catch(e){detector=null}}
+    scanLoop();
+  }catch(e){
+    $('scanres').className='res err';$('scanres').textContent='Camera is not available. Allow camera access, or search for the person by name instead.';
+  }
+}
+function stopScan(){
+  cancelAnimationFrame(scanRaf);
+  if(scanStream){scanStream.getTracks().forEach(function(t){t.stop()});scanStream=null}
+  var box=$('scan');if(box){box.classList.remove('on');box.innerHTML=''}
+}
+function scanLoop(){
+  var v=$('vid');if(!v||!scanStream)return;
+  var cv=document.createElement('canvas'),ctx=cv.getContext('2d',{willReadFrequently:true});
+  var lastRun=0;
+  function tick(ts){
+    if(!scanStream)return;
+    if(ts-lastRun>180&&v.videoWidth){
+      lastRun=ts;
+      var w=Math.min(640,v.videoWidth),h=Math.round(w*v.videoHeight/v.videoWidth);
+      cv.width=w;cv.height=h;ctx.drawImage(v,0,0,w,h);
+      if(detector){detector.detect(cv).then(function(r){if(r&&r[0])onCode(r[0].rawValue)}).catch(function(){})}
+      else if(typeof jsQR!=='undefined'){var im=ctx.getImageData(0,0,w,h),c=jsQR(im.data,w,h,{inversionAttempts:'dontInvert'});if(c)onCode(c.data)}
+    }
+    scanRaf=requestAnimationFrame(tick);
+  }
+  scanRaf=requestAnimationFrame(tick);
+}
+async function onCode(raw){
+  var code=String(raw||'').replace(/^RS:/i,'').trim().toUpperCase(), now=Date.now();
+  if(code===scanLast.code&&now-scanLast.t<3500)return;
+  scanLast={code:code,t:now};
+  var res=$('scanres');if(!res)return;
+  var p=S.people.filter(function(x){return x.pass_code===code})[0];
+  if(!p){res.className='res err';res.textContent='Pass not found for this event.';return}
+  var t=S.teams.filter(function(x){return x.id===p.team_id})[0]||{name:''};
+  if(p.checked_in_at){res.className='res warn';res.textContent=p.name+' was already checked in at '+fmtTime(p.checked_in_at)+'.';return}
+  var iso=new Date().toISOString();
+  var r=await sb.from('participants').update({checked_in_at:iso}).eq('id',p.id);
+  if(r.error){res.className='res err';res.textContent='Could not check in: '+errMsg(r.error);return}
+  p.checked_in_at=iso;
+  var k=teamPeople(p.team_id).filter(function(x){return x.checked_in_at}).length;
+  res.className='res ok';res.textContent=p.name+' is in. '+k+' of '+teamPeople(p.team_id).length+' from '+t.name+' are here.';
+  if(navigator.vibrate)try{navigator.vibrate(60)}catch(e){}
+  render();
+}
+
+/* ---------- actions ---------- */
+async function setIn(pid,on){
+  var p=S.people.filter(function(x){return x.id===pid})[0];if(!p)return;
+  var iso=on?new Date().toISOString():null;
+  var r=await sb.from('participants').update({checked_in_at:iso}).eq('id',pid);
+  if(r.error){toast(errMsg(r.error));return}
+  p.checked_in_at=iso;
+  if(on){var t=S.teams.filter(function(x){return x.id===p.team_id})[0]||{name:''};toast(p.name+' from '+t.name+' is in.')}
+  render();
+}
+async function patchEvent(fields,okMsg){
+  var r=await sb.from('events').update(fields).eq('id',S.ev.id).select('*').single();
+  if(r.error){toast(errMsg(r.error));return false}
+  S.ev=r.data;if(okMsg)toast(okMsg);render();return true;
+}
+async function reloadTeamsAndEvent(){
+  var r=await loadAll(S.ev.id);
+  if(r[0].data)S.ev=r[0].data;S.teams=r[1].data||S.teams;S.people=r[2].data||S.people;S.scores=r[4].data||S.scores;S.judges=r[3].data||S.judges;S.assign=r[5].data||S.assign;
+}
+function winText(){
+  return S.ev.name+' winners\n'+ranking(2).slice(0,S.ev.prize_count).map(function(x,i){return (i+1)+'. '+x.t.name+' ('+(x.avg==null?'-':x.avg.toFixed(1))+')'}).join('\n');
+}
+function findPerson(id){return S.people.filter(function(p){return p.id===id})[0]}
+
+async function act(a,el,ev){
+  var v=el.dataset.v,id=el.dataset.id;
+  switch(a){
+    case 'signout':await sb.auth.signOut();S.user=null;S.uid=null;go('#/');return;
+    case 'authmode':S.authMode=S.authMode==='in'?'up':'in';S.authMsg='';break;
+    case 'auth':await doAuth();return;
+    case 'newevent':S.modal={type:'newevent',fresh:true};break;
+    case 'joinevent':S.modal={type:'joinevent',fresh:true};break;
+    case 'mkevent':{
+      var nm=($('ne-name')||{}).value||'',dt=($('ne-date')||{}).value||null;
+      var r=await sb.rpc('create_event',{p_name:nm,p_date:dt||null});
+      if(r.error){var m=$('ne-msg');if(m)m.textContent=errMsg(r.error);return}
+      S.modal=null;go('#/event/'+r.data.id);return;
+    }
+    case 'dojoin':{
+      var code=($('je-code')||{}).value||'';
+      var jr=await sb.rpc('join_event',{p_code:code});
+      if(jr.error){var jm=$('je-msg');if(jm)jm.textContent=errMsg(jr.error);return}
+      S.modal=null;go('#/event/'+jr.data);return;
+    }
+    case 'tab':S.tab=v;S.cq='';break;
+    case 'toggle':S.open[id]=!S.open[id];break;
+    case 'copyapply':copy(applyLink(),'Registration link copied');return;
+    case 'toggleReg':await patchEvent({reg_open:!S.ev.reg_open},S.ev.reg_open?'Registration closed':'Registration open');return;
+    case 'import':S.modal={type:'import',fresh:true};break;
+    case 'doimport':{
+      var btn=$('impbtn');if(btn){btn.disabled=true;btn.textContent='Importing...'}
+      var res=await importCSV(($('imp')||{}).value);
+      if(res.err){if(btn){btn.disabled=false;btn.textContent='Import'}toast(res.err);return}
+      S.modal=null;await reloadTeamsAndEvent();
+      toast('Added '+plural(res.t,'team')+' and '+plural(res.p,'person','people')+(res.s?'. Skipped '+res.s+' (duplicate emails or bad rows).':'. Check any rows marked to fix.'));break;
+    }
+    case 'export':{
+      var csv=exportCSV();
+      if(!download((S.ev.slug||'event')+'-registrations.csv',csv))S.modal={type:'text',title:'Copy this into a sheet',text:csv,fresh:true};else{toast('CSV downloaded');return}
+      break;
+    }
+    case 'addperson':{
+      var ar=await sb.from('participants').insert({event_id:S.ev.id,team_id:id,name:'',email:'',phone:''}).select('id,team_id,name,email,phone,pass_code,checked_in_at,created_at,pass_email_sent_at').single();
+      if(ar.error){toast(errMsg(ar.error));return}
+      S.people.push(ar.data);break;
+    }
+    case 'delperson':{
+      var pp=findPerson(id);if(!pp)return;
+      if(!window.confirm('Remove '+(pp.name||'this person')+'?'))return;
+      var dr=await sb.from('participants').delete().eq('id',id);
+      if(dr.error){toast(errMsg(dr.error));return}
+      S.people=S.people.filter(function(x){return x.id!==id});break;
+    }
+    case 'delteam':{
+      var tt=S.teams.filter(function(x){return x.id===id})[0];if(!tt)return;
+      if(!window.confirm('Remove team "'+tt.name+'" and everyone in it?'))return;
+      var tr=await sb.from('teams').delete().eq('id',id);
+      if(tr.error){toast(errMsg(tr.error));return}
+      S.teams=S.teams.filter(function(x){return x.id!==id});S.people=S.people.filter(function(x){return x.team_id!==id});break;
+    }
+    case 'scan':startScan();return;
+    case 'stopscan':stopScan();break;
+    case 'tgl':{var px=findPerson(id);if(px)await setIn(id,!px.checked_in_at);return}
+    case 'addjudge':{
+      var jn=($('jn')||{}).value||'';jn=jn.trim();
+      if(!jn){toast('Type the judge\'s name first');return}
+      var jr2=await sb.from('judges').insert({event_id:S.ev.id,name:jn}).select('id,name,token,created_at').single();
+      if(jr2.error){toast(errMsg(jr2.error));return}
+      S.judges.push(jr2.data);toast('Judge added. Copy their link and send it.');break;
+    }
+    case 'copyjudge':{var j=S.judges.filter(function(x){return x.id===id})[0];if(j)copy(base()+'#/judge/'+j.token,'Link copied for '+j.name);return}
+    case 'deljudge':{
+      var jd=S.judges.filter(function(x){return x.id===id})[0];if(!jd)return;
+      if(!window.confirm('Remove '+jd.name+' and their scores?'))return;
+      var dj=await sb.from('judges').delete().eq('id',id);
+      if(dj.error){toast(errMsg(dj.error));return}
+      S.judges=S.judges.filter(function(x){return x.id!==id});S.scores=S.scores.filter(function(x){return x.judge_id!==id});break;
+    }
+    case 'fstep':S.fcount=clamp(S.fcount+(+v),1,Math.max(1,Math.min(20,eligible(1).length)));break;
+    case 'pstep':{var n=clamp(S.ev.prize_count+(+v),1,Math.max(1,Math.min(10,eligible(2).length||10)));await patchEvent({prize_count:n});return}
+    case 'advance':{
+      var miss=missingScores(1);
+      if(miss){S.modal={type:'confirm',title:'Some scores are missing',body:plural(miss,'score is','scores are')+' still missing. Teams are ranked on the scores that are in. Advance anyway?',act:'advancego',label:'Advance anyway',fresh:true};break}
+    }
+    /* falls through */
+    case 'advancego':{
+      S.modal=null;
+      var rr=await sb.rpc('advance_to_finals',{p_event:S.ev.id,p_count:S.fcount});
+      if(rr.error){toast(errMsg(rr.error));render();return}
+      await reloadTeamsAndEvent();toast(S.fcount+' teams advance to the finals');break;
+    }
+    case 'reopen':{
+      if(!window.confirm('Go back to round 1? Finals scores will be deleted.'))return;
+      var ro=await sb.rpc('reopen_round_one',{p_event:S.ev.id});
+      if(ro.error){toast(errMsg(ro.error));return}
+      await reloadTeamsAndEvent();break;
+    }
+    case 'announce':{
+      var m2=missingScores(2);
+      if(m2){S.modal={type:'confirm',title:'Some scores are missing',body:plural(m2,'score is','scores are')+' still missing from the finals. Announce winners anyway?',act:'announcego',label:'Announce anyway',fresh:true};break}
+    }
+    /* falls through */
+    case 'announcego':S.modal=null;await patchEvent({announced:true},'Winners announced');return;
+    case 'unannounce':await patchEvent({announced:false},'Scoring reopened');return;
+    case 'copywin':copy(winText(),'Results copied');return;
+    case 'copycode':copy(S.ev.join_code,'Join code copied');return;
+    case 'addcrit':S.critDraft.push({key:'c'+Date.now().toString(36),label:'',weight:20,hint:''});break;
+    case 'delcrit':if(S.critDraft.length>1)S.critDraft.splice(+v,1);break;
+    case 'savecrit':{
+      var cd=S.critDraft,ok=cd.length>=1&&cd.length<=8&&cd.every(function(c){return String(c.label).trim()&&+c.weight>0});
+      if(!ok){toast('Every criterion needs a name and a weight above 0');return}
+      var clean=cd.map(function(c){return {key:c.key,label:String(c.label).trim(),weight:+c.weight,hint:String(c.hint||'').trim()}});
+      if(await patchEvent({criteria:clean},'Criteria saved'))S.critDraft=null;return;
+    }
+    case 'delevent':{
+      if(!window.confirm('Delete "'+S.ev.name+'" with all registrations and scores? This cannot be undone.'))return;
+      var de=await sb.from('events').delete().eq('id',S.ev.id);
+      if(de.error){toast('Only the person who created the event can delete it.');return}
+      toast('Event deleted');go('#/');return;
+    }
+    case 'addmem':if(S.form.members.length<S.pub.max_team)S.form.members.push({name:'',email:'',phone:''});break;
+    case 'rmmem':if(S.form.members.length>S.pub.min_team)S.form.members.splice(+v,1);break;
+    case 'submit':await submitForm();return;
+    case 'pass':S.passIdx=+v;break;
+    case 'score':{
+      var t=S.jd.teams.filter(function(x){return x.id===id})[0];if(!t)return;
+      var marks={};S.jd.event.criteria.forEach(function(c){marks[c.key]=t.marks&&t.marks[c.key]?t.marks[c.key]:5});
+      S.sheet={tid:id};S.modal={type:'score',tid:id,name:t.name,marks:marks,fresh:true};break;
+    }
+    case 'savescore':{
+      var sm=S.modal;
+      var sr=await sb.rpc('judge_save',{p_token:S.r.arg,p_team:sm.tid,p_marks:sm.marks,p_recused:false});
+      if(sr.error||!(sr.data&&sr.data.ok)){toast((sr.data&&sr.data.error)||errMsg(sr.error));return}
+      S.modal=null;S.sheet=null;await loadJudge(S.r.arg);toast('Score saved for '+sm.name);return;
+    }
+    case 'emailall':case 'emailone':{
+      var eb={event_id:S.ev.id};if(a==='emailone')eb.participant_id=id;
+      if(!(await ensureSiteUrl()))return;
+      toast('Sending emails...');
+      var er=await sb.functions.invoke('send-pass',{body:eb});
+      var ed=er.data||{};
+      if(er.error){toast('Could not reach the email service. Please try again.');return}
+      if(ed.error==='email_not_configured'){toast('Email is not set up yet. Add your email key in Supabase first.');return}
+      if(ed.error==='site_not_set'){toast('Set your website address in Setup first, then try again.');return}
+      if(ed.error==='not_allowed'){toast('You are not allowed to send emails for this event.');return}
+      var pr=await sb.from('participants').select('id,team_id,name,email,phone,pass_code,checked_in_at,created_at,pass_email_sent_at').eq('event_id',S.ev.id).order('created_at');
+      if(pr.data)S.people=pr.data;
+      toast(ed.sent?'Sent '+plural(ed.sent,'email')+(ed.failed?'. '+ed.failed+' failed.':'.'):(ed.failed?'Could not send: '+(ed.error||'unknown error'):'Nothing to send.'));
+      break;
+    }
+    case 'savereminder':await remSave(false);return;
+    case 'remtest':{
+      if(!(await remSave(true)))return;
+      toast('Sending a test to your email...');
+      var rt=await sb.functions.invoke('send-reminders',{body:{event_id:S.ev.id,mode:'test'}});
+      var td=rt.data||{};
+      if(rt.error){toast('Could not reach the email service. Please try again.');return}
+      if(td.error==='email_not_configured'){toast('Email is not set up yet. Add your email key in Supabase first.');return}
+      toast(td.sent?'Test sent to '+td.to+'. Check your inbox and spam.':'Could not send the test: '+(td.error||'unknown error'));
+      return;
+    }
+    case 'remnow':{
+      if(!(await remSave(true)))return;
+      if(!remDraft().venue.trim()){toast('Add the venue first');return}
+      if(!(await ensureSiteUrl()))return;
+      var again=!!S.ev.reminder_sent_at;
+      if(!window.confirm(again?'Everyone already got this reminder. Send it again to everyone?':'Send the reminder to everyone with an email address now?'))return;
+      toast('Sending reminders...');
+      var rn=await sb.functions.invoke('send-reminders',{body:{event_id:S.ev.id,mode:'now',force:again}});
+      var nd=rn.data||{};
+      if(rn.error){toast('Could not reach the email service. Please try again.');return}
+      if(nd.error==='email_not_configured'){toast('Email is not set up yet. Add your email key in Supabase first.');return}
+      if(nd.error==='site_not_set'){toast('Set your website address in Setup first, then try again.');return}
+      await reloadTeamsAndEvent();S.remDraft=null;
+      toast((nd.sent?'Sent '+plural(nd.sent,'reminder'):'No reminders sent')+(nd.failed?'. '+nd.failed+' failed: '+(nd.error||''):'.')+(nd.remaining&&!again?' '+nd.remaining+' still to send. Press the button again.':''));
+      break;
+    }
+    case 'cview':S.cview=v;break;
+    case 'dlhere':{
+      var csvh=exportHere();
+      if(!download((S.ev.slug||'event')+'-checked-in.csv',csvh))S.modal={type:'text',title:'Copy this into a sheet',text:csvh,fresh:true};else{toast('Checked-in sheet downloaded');return}
+      break;
+    }
+    case 'assign':{
+      var sel={};assignedIds(id).forEach(function(x){sel[x]=true});
+      S.modal={type:'assign',jid:id,sel:sel,fresh:true};break;
+    }
+    case 'aall':S.teams.forEach(function(x){S.modal.sel[x.id]=true});break;
+    case 'anone':S.modal.sel={};break;
+    case 'saveassign':{
+      var am=S.modal,ids=S.teams.filter(function(x){return am.sel[x.id]}).map(function(x){return x.id});
+      var del=await sb.from('judge_teams').delete().eq('judge_id',am.jid);
+      if(del.error){toast(errMsg(del.error));return}
+      if(ids.length&&ids.length<S.teams.length){
+        var ins=await sb.from('judge_teams').insert(ids.map(function(x){return {judge_id:am.jid,team_id:x,event_id:S.ev.id}}));
+        if(ins.error){toast(errMsg(ins.error))}
+      }
+      var rr2=await sb.from('judge_teams').select('judge_id,team_id').eq('event_id',S.ev.id);
+      S.assign=rr2.data||[];S.modal=null;toast('Teams saved');break;
+    }
+    case 'splitjudges':{
+      if(!window.confirm('Split all teams evenly between your '+S.judges.length+' judges? This replaces any choices you made before.'))return;
+      var d1=await sb.from('judge_teams').delete().eq('event_id',S.ev.id);
+      if(d1.error){toast(errMsg(d1.error));return}
+      var rows=S.teams.map(function(x,i){return {judge_id:S.judges[i%S.judges.length].id,team_id:x.id,event_id:S.ev.id}});
+      var i1=rows.length?await sb.from('judge_teams').insert(rows):{error:null};
+      if(i1.error){toast(errMsg(i1.error));return}
+      var rr3=await sb.from('judge_teams').select('judge_id,team_id').eq('event_id',S.ev.id);
+      S.assign=rr3.data||[];toast('Teams split between judges');break;
+    }
+    case 'clearassign':{
+      if(!window.confirm('Let every judge score every team?'))return;
+      var d2=await sb.from('judge_teams').delete().eq('event_id',S.ev.id);
+      if(d2.error){toast(errMsg(d2.error));return}
+      S.assign=[];toast('Every judge now scores every team');break;
+    }
+    case 'togglescores':await patchEvent({scores_visible:!S.ev.scores_visible},S.ev.scores_visible?'Scores hidden from teams':'Teams can now see their scores');return;
+    case 'savecert':{
+      var cd=certCfg(certDraft()),sg=(certDraft().signers||[]).slice(0,2).map(function(s){return {name:String(s.name||'').trim().slice(0,60),role:String(s.role||'').trim().slice(0,60)}});
+      var clean={enabled:!!cd.enabled,checked_in_only:!!cd.checked_in_only,title:String(cd.title||'').trim().slice(0,120),lead:String(cd.lead||'').trim().slice(0,120),body:String(cd.body||'').trim().slice(0,300),signers:sg,
+        xpos:clamp(+cd.xpos||50,5,95),ypos:clamp(+cd.ypos||46,10,90),name_size:clamp(+cd.name_size||170,60,320),name_font:FONTS[cd.name_font]?cd.name_font:'Great Vibes',
+        name_color:/^#[0-9a-f]{6}$/i.test(cd.name_color||'')?cd.name_color:'',show_text:!!cd.show_text,show_date:!!cd.show_date,date_x:clamp(+cd.date_x||50,5,95),date_y:clamp(+cd.date_y||93,5,95),
+        color:cd.color==='light'?'light':'dark',bg:certDraft().bg||''};
+      if(clean.show_text&&!clean.title){toast('Give the certificate a title');return}
+      if(await patchEvent({certificate:clean},clean.enabled?'Saved. Participants can download certificates.':'Saved. Certificates are switched off.'))S.certDraft=null;
+      return;
+    }
+    case 'certpreview':{
+      S.modal={type:'certpreview',fresh:false};render();
+      var pv=$('certcv');
+      if(pv)await drawCert(pv,certDraft(),{name:'Ayesha Khan',team:'Byte Bandits',event:S.ev.name,date:S.ev.starts_on?fmtDate(S.ev.starts_on):''});
+      return;
+    }
+    case 'rmbg':{
+      var old=S.ev.certificate.bg;
+      var okb=await patchEvent({certificate:Object.assign({},S.ev.certificate,{bg:''})},'Background removed');
+      if(okb){certDraft().bg='';if(old){try{await sb.storage.from('cert-backgrounds').remove([old])}catch(e){}}render()}
+      return;
+    }
+    case 'certdl':await downloadCert();return;
+    case 'copytxt':{var tx=$('txt');copy(tx?tx.value:'','Copied');return}
+    case 'close':S.modal=null;S.sheet=null;break;
+    case 'closebg':if(ev.target!==el)return;S.modal=null;S.sheet=null;break;
+    default:return;
+  }
+  render();
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',function(e){
+  if(e.target&&e.target.id==='certlive'){
+    var rc=e.target.getBoundingClientRect(),cd=certDraft();
+    cd.xpos=clamp(Math.round((e.clientX-rc.left)/rc.width*100),5,95);
+    cd.ypos=clamp(Math.round((e.clientY-rc.top)/rc.height*100),10,90);
+    var ix=$('c-x'),iy=$('c-y');if(ix)ix.value=cd.xpos;if(iy)iy.value=cd.ypos;
+    drawLive();return;
+  }
+  var el=e.target.closest('[data-a]');
+  if(el)act(el.dataset.a,el,e);
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){if($('scan')&&$('scan').classList.contains('on')){stopScan();return}if(S.modal){S.modal=null;S.sheet=null;render()}return}
+  if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.enter){e.preventDefault();act(e.target.dataset.enter,e.target,e)}
+});
+document.addEventListener('input',function(e){
+  var t=e.target,i=t.dataset&&t.dataset.i;if(!i)return;
+  if(i==='q'){S.q=t.value;render()}
+  else if(i==='cq'){S.cq=t.value;render()}
+  else if(i==='sl'&&S.modal){
+    var crit=S.jd.event.criteria,k=+t.dataset.idx;
+    S.modal.marks[crit[k].key]=+t.value;
+    var sv=$('sv-'+k);if(sv)sv.textContent=t.value;
+    var st=$('stot');if(st)st.innerHTML=wscore(S.modal.marks,crit).toFixed(1)+'<small>out of 100</small>';
+  }
+  else if(i==='fm'){S.form.members[+t.dataset.idx][t.dataset.f]=t.value}
+  else if(i==='ft'){S.form[t.dataset.f]=t.value}
+  else if(i==='rem'){remDraft()[t.dataset.f]=(t.type==='checkbox')?t.checked:t.value}
+  else if(i==='ack'&&S.modal){S.modal.sel[t.dataset.id]=t.checked}
+  else if(i==='cert'){
+    var cf=t.dataset.f;
+    certDraft()[cf]=(t.type==='checkbox')?t.checked:(t.type==='range'?+t.value:t.value);
+    if(cf==='enabled'||cf==='checked_in_only'){act('savecert',t,e);return}
+    if(cf==='show_text'||cf==='show_date')render();else drawLiveSoon();
+  }
+  else if(i==='certs'){var sgs=certDraft().signers;while(sgs.length<2)sgs.push({name:'',role:''});sgs[+t.dataset.idx][t.dataset.f]=t.value;drawLiveSoon()}
+  else if(i==='cl'){S.critDraft[+t.dataset.idx].label=t.value}
+  else if(i==='cw'){S.critDraft[+t.dataset.idx].weight=t.value}
+  else if(i==='ch'){S.critDraft[+t.dataset.idx].hint=t.value}
+});
+document.addEventListener('change',async function(e){
+  var t=e.target,c=t.dataset&&t.dataset.c;if(!c)return;
+  if(c==='pf'){
+    var p=findPerson(t.dataset.pid);if(!p)return;
+    var f=t.dataset.f,val=t.value.trim();
+    if(f==='email')val=val.toLowerCase();
+    var r=await sb.from('participants').update((function(){var o={};o[f]=val;return o})()).eq('id',p.id);
+    if(r.error){toast(/duplicate|unique/i.test(r.error.message)?'That email is already used by someone else in this event.':errMsg(r.error));t.value=p[f];return}
+    p[f]=val;dirty=false;render();
+  }else if(c==='evf'){
+    var f2=t.dataset.f,o={},val2=t.value;
+    if(f2==='min_team'||f2==='max_team')val2=clamp(parseInt(val2,10)||1,1,10);
+    if(f2==='starts_on')val2=val2||null;
+    if(f2==='name'&&String(val2).trim().length<2){toast('Give the event a name');t.value=S.ev.name;return}
+    o[f2]=val2;
+    if((f2==='min_team'&&val2>S.ev.max_team)||(f2==='max_team'&&val2<S.ev.min_team)){toast('The smallest team cannot be larger than the largest team');render();return}
+    await patchEvent(o,'Saved');
+  }else if(c==='siteurl'){
+    var su=t.value.trim();
+    if(su&&!/^https?:\/\/\S+$/.test(su)){toast('Enter a full address starting with https://');return}
+    await patchEvent({site_url:su||null},'Website address saved');
+  }else if(c==='certbg'){
+    var cfile=t.files&&t.files[0];if(!cfile)return;
+    if(!/^image\/(png|jpeg|webp)$/.test(cfile.type)){toast('Use a PNG, JPG or WebP image.');t.value='';return}
+    if(cfile.size>2*1024*1024){toast('That image is over 2 MB. Please use a smaller one.');t.value='';return}
+    var ext=cfile.type==='image/png'?'png':cfile.type==='image/webp'?'webp':'jpg';
+    var path=S.ev.id+'/bg-'+Date.now()+'.'+ext;
+    var up=await sb.storage.from('cert-backgrounds').upload(path,cfile,{contentType:cfile.type,upsert:false});
+    if(up.error){toast(errMsg(up.error));return}
+    var oldp=S.ev.certificate.bg;
+    var okc=await patchEvent({certificate:Object.assign({},S.ev.certificate,{bg:path})},'Background uploaded. Now tick "Let participants download certificates" so it shows on pass pages.');
+    if(okc){certDraft().bg=path;if(oldp){try{await sb.storage.from('cert-backgrounds').remove([oldp])}catch(e){}}render()}
+  }else if(c==='impfile'){
+    var file=t.files&&t.files[0];if(!file)return;
+    var rd=new FileReader();
+    rd.onload=function(){var ta=$('imp');if(ta)ta.value=String(rd.result||'')};
+    rd.readAsText(file);
+  }
+});
+
+/* ---------- start ---------- */
+(async function(){
+  var s=await sb.auth.getSession();
+  S.user=s.data&&s.data.session?s.data.session.user:null;
+  S.uid=S.user?S.user.id:null;
+  S.ready=true;
+  if(URL_ERR)S.authMsg=URL_ERR;
+  if(CONFIRMED&&S.user)toast('Email confirmed. You are signed in.');
+  sb.auth.onAuthStateChange(function(evt,session){
+    var uid=session&&session.user?session.user.id:null;
+    S.user=session?session.user:null;
+    if(uid!==S.uid){S.uid=uid;boot()}
+  });
+  boot();
+})();
+})();
+</script>
+</body>
+</html>
